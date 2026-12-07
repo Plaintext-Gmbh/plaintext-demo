@@ -29,7 +29,7 @@
             <version>${plaintext-modul-notizen.version}</version>
         </dependency>
         <dependency>
-            <groupId>ch.plaintext.v2</groupId>
+            <groupId>ch.plaintext</groupId>
             <artifactId>plaintext-root-webapp</artifactId>
             <scope>provided</scope>
         </dependency>

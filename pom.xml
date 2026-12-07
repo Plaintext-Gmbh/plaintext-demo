@@ -5,9 +5,9 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>ch.plaintext.v2</groupId>
+        <groupId>ch.plaintext</groupId>
         <artifactId>plaintext-root-parent</artifactId>
-        <version>3.77.0</version>
+        <version>3.152.0</version>
         <relativePath/>
     </parent>
 
@@ -19,7 +19,7 @@
     <description>Public demo application on plaintext-root</description>
 
     <properties>
-        <plaintext-root.version>3.77.0</plaintext-root.version>
+        <plaintext-root.version>3.152.0</plaintext-root.version>
         <!-- Karte 2096: oeffentliches Modul «Notizen» (Plaintext-Gmbh/plaintext-modul-notizen, Reposilite) -->
         <plaintext-modul-notizen.version>1.4.1</plaintext-modul-notizen.version>
         <plaintext-modul-demo.version>1.0.1</plaintext-modul-demo.version>
@@ -34,12 +34,12 @@
     <dependencyManagement>
         <dependencies>
             <dependency>
-                <groupId>ch.plaintext.v2</groupId>
+                <groupId>ch.plaintext</groupId>
                 <artifactId>plaintext-root-webapp</artifactId>
                 <version>${plaintext-root.version}</version>
             </dependency>
             <dependency>
-                <groupId>ch.plaintext.v2</groupId>
+                <groupId>ch.plaintext</groupId>
                 <artifactId>plaintext-root-tablesettings</artifactId>
                 <version>${plaintext-root.version}</version>
             </dependency>

@@ -66,6 +66,19 @@ class H2MigrationRewriterTest {
     }
 
     @Test
+    void sha256HexWieApiTokenHasher() throws Exception {
+        String h2 = H2MigrationRewriter.rewrite(
+                "UPDATE t SET h = encode(sha256(convert_to(k, 'UTF8')), 'hex') WHERE coalesce(k, '') <> '';\n");
+        try (Connection c = DriverManager.getConnection(H2_URL.formatted("sha"), "sa", "")) {
+            RunScript.execute(c, new StringReader("CREATE TABLE t (k VARCHAR(50), h VARCHAR(64)); INSERT INTO t (k) VALUES ('abc');\n" + h2));
+            try (ResultSet rs = c.createStatement().executeQuery("SELECT h FROM t")) {
+                assertTrue(rs.next());
+                assertEquals("ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad", rs.getString(1), h2);
+            }
+        }
+    }
+
+    @Test
     void plainScriptStaysByteIdentical() {
         String sql = "-- comment; with semicolon\nCREATE TABLE a (id BIGSERIAL, v VARCHAR(10) DEFAULT 'x;y');\n";
         assertEquals(sql, H2MigrationRewriter.rewrite(sql));
