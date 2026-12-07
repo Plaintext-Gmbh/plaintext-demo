@@ -29,7 +29,7 @@
         </dependency>
         <dependency>
             <!-- root's i18n (I18nEL) and the visitor's language for the sign-in page -->
-            <groupId>ch.plaintext.v2</groupId>
+            <groupId>ch.plaintext</groupId>
             <artifactId>plaintext-root-webapp</artifactId>
             <scope>provided</scope>
         </dependency>

@@ -29,6 +29,9 @@ public final class H2MigrationRewriter {
     private static final Pattern ALTER_TABLE = Pattern.compile("(?is)\\bALTER\\s+TABLE\\s+[^;]+");
     /** H2 has no upsert clause; on a fresh database there is nothing to conflict with. DO UPDATE is left alone (fails loudly). */
     private static final Pattern ON_CONFLICT_DO_NOTHING = Pattern.compile("(?is)\\s+ON\\s+CONFLICT\\s*(\\([^)]*\\))?\\s*DO\\s+NOTHING");
+    // Karte 2827: PostgreSQL-Hash (z.B. requirements V1791865750) als H2-HASH; dort sind Zeichenketten UTF-8.
+    private static final Pattern PG_SHA256_HEX = Pattern.compile(
+            "(?i)encode\\s*\\(\\s*sha256\\s*\\(\\s*convert_to\\s*\\(\\s*([^,()]+?)\\s*,\\s*'UTF8'\\s*\\)\\s*\\)\\s*,\\s*'hex'\\s*\\)");
     private static final Pattern PRIMARY_KEY = Pattern.compile("(?i)\\bPRIMARY\\s+KEY\\b");
     private static final Pattern PG_ONLY =Pattern.compile("(?is)\\bctid\\b|\\bsetval\\s*\\(|\\bpg_get_serial_sequence\\s*\\(|\\bsplit_part\\s*\\(");
     private static final Pattern PARTIAL_INDEX = Pattern.compile("(?is)^CREATE\\s+(UNIQUE\\s+)?INDEX\\b(.*?)\\s+WHERE\\s+.*$");
@@ -40,6 +43,7 @@ public final class H2MigrationRewriter {
     public static String rewrite(String sql) {
         String s = DO_BLOCK.matcher(sql).replaceAll(m -> Matcher.quoteReplacement(doBlock(m.group(1))));
         s = ON_CONFLICT_DO_NOTHING.matcher(s).replaceAll("");
+        s = PG_SHA256_HEX.matcher(s).replaceAll("LOWER(RAWTOHEX(HASH('SHA-256', $1)))");
         if (!PG_ONLY.matcher(s).find() && !PARTIAL_INDEX_ANYWHERE.matcher(s).find()) {
             return s;
         }

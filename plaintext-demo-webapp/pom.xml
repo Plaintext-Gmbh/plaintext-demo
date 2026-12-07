@@ -12,29 +12,76 @@
 
     <dependencies>
         <dependency>
-            <groupId>ch.plaintext.v2</groupId>
+            <groupId>ch.plaintext</groupId>
             <artifactId>plaintext-root-webapp</artifactId>
             <!-- Public demo, everyone is root (Karte 2042, Entscheid Daniel B): no outgoing calls, no secret store.
                  These four are opt-out modules per root's docs/OPTIONAL_MODULES.md; apitoken and sessions are
                  not, the demo guard switches their pages off instead. -->
             <exclusions>
                 <exclusion>
-                    <groupId>ch.plaintext.v2</groupId>
+                    <groupId>ch.plaintext</groupId>
                     <artifactId>plaintext-admin-webhooks</artifactId>
                 </exclusion>
                 <exclusion>
-                    <groupId>ch.plaintext.v2</groupId>
+                    <groupId>ch.plaintext</groupId>
                     <artifactId>plaintext-admin-secrets</artifactId>
                 </exclusion>
                 <exclusion>
-                    <groupId>ch.plaintext.v2</groupId>
+                    <groupId>ch.plaintext</groupId>
                     <artifactId>plaintext-admin-sidecars</artifactId>
                 </exclusion>
                 <exclusion>
-                    <groupId>ch.plaintext.v2</groupId>
+                    <groupId>ch.plaintext</groupId>
                     <artifactId>plaintext-admin-claude</artifactId>
                 </exclusion>
             </exclusions>
+        </dependency>
+        <!-- Karte 2827: since root 3.15x (Karte 2621) 13 admin modules are split out of plaintext-root-webapp (test scope
+             there). The demo keeps its scope: all of them except the four opt-outs above, versions as root-webapp 3.152.0 tests. -->
+        <dependency>
+            <groupId>ch.plaintext</groupId>
+            <artifactId>plaintext-modul-freigabe</artifactId>
+            <version>4.0.0</version>
+        </dependency>
+        <dependency>
+            <groupId>ch.plaintext</groupId>
+            <artifactId>plaintext-modul-modules</artifactId>
+            <version>4.0.1</version>
+        </dependency>
+        <dependency>
+            <groupId>ch.plaintext</groupId>
+            <artifactId>plaintext-modul-notifications</artifactId>
+            <version>4.0.0</version>
+        </dependency>
+        <dependency>
+            <groupId>ch.plaintext</groupId>
+            <artifactId>plaintext-modul-performance</artifactId>
+            <version>4.0.0</version>
+        </dependency>
+        <dependency>
+            <groupId>ch.plaintext</groupId>
+            <artifactId>plaintext-modul-requirements</artifactId>
+            <version>4.0.0</version>
+        </dependency>
+        <dependency>
+            <groupId>ch.plaintext</groupId>
+            <artifactId>plaintext-modul-role-assignment</artifactId>
+            <version>4.0.0</version>
+        </dependency>
+        <dependency>
+            <groupId>ch.plaintext</groupId>
+            <artifactId>plaintext-modul-search</artifactId>
+            <version>4.0.0</version>
+        </dependency>
+        <dependency>
+            <groupId>ch.plaintext</groupId>
+            <artifactId>plaintext-modul-styleguide</artifactId>
+            <version>4.0.0</version>
+        </dependency>
+        <dependency>
+            <groupId>ch.plaintext</groupId>
+            <artifactId>plaintext-modul-watch</artifactId>
+            <version>4.0.0</version>
         </dependency>
         <dependency>
             <groupId>ch.plaintext.demo</groupId>
