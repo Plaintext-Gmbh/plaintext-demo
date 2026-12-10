@@ -28,7 +28,6 @@
     <modules>
         <module>plaintext-demo-oauth-mock</module>
         <module>plaintext-demo-daten</module>
-        <module>plaintext-demo-webapp</module>
     </modules>
 
     <dependencyManagement>
