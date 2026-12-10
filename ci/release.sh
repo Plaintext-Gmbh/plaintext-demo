@@ -6,7 +6,7 @@
 # Ausloeser ist der Git-Tag X.Y.Z (Woodpecker-Ereignis `tag`, .woodpecker/release.yml). Der Tag IST die
 # Version. Die POM-Versionen werden nur im Arbeitsbaum gesetzt, nie committet (main bleibt SNAPSHOT).
 # Deployt werden beide Module des Reaktors (plaintext-demo-oauth-mock, plaintext-demo-daten, Gruppe
-# ch.plaintext.demo); der Modul-Ablage-Einleser auf modules.plaintext.ch nimmt sie in die Ablage
+# ch.plaintext); der Modul-Ablage-Einleser auf modules.plaintext.ch nimmt sie in die Ablage
 # «demo» auf (reposilite_module der Ablage).
 #
 #   ci/release.sh             Release (braucht CI_COMMIT_TAG und MAVEN_NAS_TOKEN)
@@ -27,7 +27,7 @@ V="${CI_COMMIT_TAG:-}"
 
 feld() { awk -v f="$1" '/<parent>/{p=1} /<\/parent>/{p=0; next} !p && $0 ~ ("<" f ">") {gsub(".*<" f ">|</" f ">.*",""); print; exit}' pom.xml; }
 GRUPPE="$(feld groupId)"
-[ "$GRUPPE" = "ch.plaintext.demo" ] || fehler "groupId '$GRUPPE' — erwartet ch.plaintext.demo"
+[ "$GRUPPE" = "ch.plaintext" ] || fehler "groupId '$GRUPPE' — erwartet ch.plaintext"
 PFAD="$(echo "$GRUPPE" | tr . /)"
 MODULE="plaintext-demo-oauth-mock plaintext-demo-daten"
 

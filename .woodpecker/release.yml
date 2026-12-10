@@ -1,6 +1,6 @@
 # Release per Git-Tag X.Y.Z nach Reposilite (Karte 2828 Schritt 5, Muster plaintext-modul-notizen Karte 2412).
 # Die Demo ist eine reine Huelle: veroeffentlicht werden die Module plaintext-demo-oauth-mock und
-# plaintext-demo-daten (Gruppe ch.plaintext.demo); der Einleser auf modules.plaintext.ch nimmt sie in die
+# plaintext-demo-daten (Gruppe ch.plaintext); der Einleser auf modules.plaintext.ch nimmt sie in die
 # Ablage «demo» auf. Das fruehere GitHub-Release-Jar (vX.Y.Z) gibt es nicht mehr.
 # Secret, NUR fuer das Ereignis tag (kein PR-Lauf sieht es): maven_nas_token (Server-Id plaintext-nas).
 when:
