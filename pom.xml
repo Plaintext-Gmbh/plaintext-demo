@@ -42,6 +42,19 @@
                 <artifactId>plaintext-root-tablesettings</artifactId>
                 <version>${plaintext-root.version}</version>
             </dependency>
+            <dependency>
+                <!-- Karte 2828: Jackson 3 (tools.jackson) auf die Fassung der Huelle (3.152.0 = 3.2.4) pinnen;
+                     sonst verlangt der authorization-server 3.1.7 und der Lader bricht ab (Vergleich nur ueber
+                     die artifactId, die Huelle liefert jackson-databind 2.22.4 UND 3.2.4). -->
+                <groupId>tools.jackson.core</groupId>
+                <artifactId>jackson-databind</artifactId>
+                <version>3.2.4</version>
+            </dependency>
+            <dependency>
+                <groupId>tools.jackson.core</groupId>
+                <artifactId>jackson-core</artifactId>
+                <version>3.2.4</version>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 
