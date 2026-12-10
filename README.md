@@ -21,8 +21,8 @@ runtime module selection and the H2-per-slot copy live in `Plaintext-Gmbh/plaint
 | `extra` | `extra` | administrator of tenant `extra` — different data |
 
 The login goes straight to the **demo IdP**: the built-in OAuth2/OIDC server
-(`plaintext-demo-oauth-mock`), standing in for Keycloak. The UI is English; switch to German in the
-user settings.
+(`plaintext-z-demo-oauth-mock`), standing in for Keycloak. The UI is English; switch to German in the
+user settings. (Die frueheren Login-Profile form/oidc fuer Selbsthoster sind mit der Webapp entfernt.)
 
 ## Modules
 
