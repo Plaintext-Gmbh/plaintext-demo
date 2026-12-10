@@ -57,4 +57,13 @@
             <url>https://maven.pkg.github.com/Plaintext-Gmbh/plaintext-mvn</url>
         </repository>
     </repositories>
+    <distributionManagement>
+        <!-- Karte 2828: die Demo-Module gehen nach Reposilite (wie alle Modul-Repos, Karte 2412),
+             nicht in GitHub Packages (Vorgabe des root-Parents). -->
+        <repository>
+            <id>plaintext-nas</id>
+            <url>https://maven.plaintext.ch/releases</url>
+        </repository>
+    </distributionManagement>
+
 </project>
