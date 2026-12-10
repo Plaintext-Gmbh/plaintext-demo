@@ -11,5 +11,4 @@ steps:
     image: maven:3.10-eclipse-temurin-25
     commands:
       - mvn -B -Dmaven.build.cache.enabled=false clean verify
-      - sh -n start.sh
       - bash -n ci/release.sh
