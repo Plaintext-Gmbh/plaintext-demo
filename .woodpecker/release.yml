@@ -15,3 +15,14 @@ steps:
         from_secret: maven_nas_token
     commands:
       - bash ci/release.sh
+  # Karte 2389 Teil B (Muster fwtool): Begleitdateien der eigenen Module (z-Linie) gleich nach dem Release,
+  # sonst kennt der modules-Index die Version beim Deploy noch nicht. Token nur fuer die 2 Modul-Pfade.
+  katalog:
+    image: maven:3.10-eclipse-temurin-25
+    environment:
+      REPOSILITE_KATALOG:
+        from_secret: reposilite_katalog
+      KATALOG_MODULE: "plaintext-z-demo-daten plaintext-z-demo-oauth-mock"
+      KATALOG_LETZTE: "1"
+    commands:
+      - bash .woodpecker/katalog.sh
