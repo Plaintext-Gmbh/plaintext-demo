@@ -5,7 +5,7 @@
 #
 # Ausloeser ist der Git-Tag X.Y.Z (Woodpecker-Ereignis `tag`, .woodpecker/release.yml). Der Tag IST die
 # Version. Die POM-Versionen werden nur im Arbeitsbaum gesetzt, nie committet (main bleibt SNAPSHOT).
-# Deployt werden beide Module des Reaktors (plaintext-demo-oauth-mock, plaintext-demo-daten, Gruppe
+# Deployt werden beide Module des Reaktors (plaintext-z-demo-oauth-mock, plaintext-z-demo-daten, Gruppe
 # ch.plaintext); der Modul-Ablage-Einleser auf modules.plaintext.ch nimmt sie in die Ablage
 # «demo» auf (reposilite_module der Ablage).
 #
@@ -29,7 +29,7 @@ feld() { awk -v f="$1" '/<parent>/{p=1} /<\/parent>/{p=0; next} !p && $0 ~ ("<" 
 GRUPPE="$(feld groupId)"
 [ "$GRUPPE" = "ch.plaintext" ] || fehler "groupId '$GRUPPE' — erwartet ch.plaintext"
 PFAD="$(echo "$GRUPPE" | tr . /)"
-MODULE="plaintext-demo-oauth-mock plaintext-demo-daten"
+MODULE="plaintext-z-demo-oauth-mock plaintext-z-demo-daten"
 
 code() { curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$1" || true; }
 for a in $MODULE; do

@@ -8,7 +8,7 @@
         <artifactId>plaintext-demo-parent</artifactId>
         <version>0.1.0-SNAPSHOT</version>
     </parent>
-    <artifactId>plaintext-demo-oauth-mock</artifactId>
+    <artifactId>plaintext-z-demo-oauth-mock</artifactId>
     <name>plaintext-demo-oauth-mock</name>
     <description>Built-in OAuth2/OIDC server for the demo: configurable users, Keycloak-shaped endpoints</description>
 

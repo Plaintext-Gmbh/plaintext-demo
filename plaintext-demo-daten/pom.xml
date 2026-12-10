@@ -8,14 +8,14 @@
         <artifactId>plaintext-demo-parent</artifactId>
         <version>0.1.0-SNAPSHOT</version>
     </parent>
-    <artifactId>plaintext-demo-daten</artifactId>
+    <artifactId>plaintext-z-demo-daten</artifactId>
     <name>plaintext-demo-daten</name>
     <description>Demo data: users, mandates, OIDC client configuration and sample rows</description>
 
     <dependencies>
         <dependency>
             <groupId>ch.plaintext</groupId>
-            <artifactId>plaintext-demo-oauth-mock</artifactId>
+            <artifactId>plaintext-z-demo-oauth-mock</artifactId>
             <version>${project.version}</version>
         </dependency>
         <dependency>
