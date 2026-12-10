@@ -44,5 +44,23 @@
             <artifactId>commons-logging</artifactId>
             <scope>test</scope>
         </dependency>
+        <dependency>
+            <!-- Karte 2828: Jackson-Fassungen der Huelle (3.152.0) als Direkt-Versionen: der Lader vergleicht
+                 Bibliotheken nur ueber die artifactId (jackson-databind 2.22.4 UND 3.2.4 in der Huelle) und
+                 bricht sonst ab; der Katalog-Wegfwerf-Pom sieht die dependencyManagement-Pins nicht. -->
+            <groupId>tools.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>3.2.4</version>
+        </dependency>
+        <dependency>
+            <groupId>tools.jackson.core</groupId>
+            <artifactId>jackson-core</artifactId>
+            <version>3.2.4</version>
+        </dependency>
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-annotations</artifactId>
+            <version>2.22</version>
+        </dependency>
     </dependencies>
 </project>
