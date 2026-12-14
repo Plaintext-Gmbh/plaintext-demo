@@ -50,5 +50,17 @@
             <artifactId>spring-boot-starter-test</artifactId>
             <scope>test</scope>
         </dependency>
+        <dependency>
+            <!-- Karte 2876: Micrometer-Fassung der Huelle 3.156.0 als Direkt-Version (Katalog-Wegwerf-POM sieht die
+                 dependencyManagement-Pins nicht, sonst 1.18.0 aus spring-security 7.2.0 und der Lader bricht ab). -->
+            <groupId>io.micrometer</groupId>
+            <artifactId>micrometer-observation</artifactId>
+            <version>1.17.2</version>
+        </dependency>
+        <dependency>
+            <groupId>io.micrometer</groupId>
+            <artifactId>micrometer-commons</artifactId>
+            <version>1.17.2</version>
+        </dependency>
     </dependencies>
 </project>
