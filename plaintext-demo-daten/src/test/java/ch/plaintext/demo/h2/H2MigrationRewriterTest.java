@@ -60,6 +60,34 @@ class H2MigrationRewriterTest {
     }
 
     @Test
+    void plpgsqlFunctionAndTriggerAreDropped() throws Exception {
+        String h2 = H2MigrationRewriter.rewrite("""
+                -- CREATE OR REPLACE + DROP TRIGGER IF EXISTS machen es idempotent.
+                CREATE OR REPLACE FUNCTION f() RETURNS trigger AS $$
+                BEGIN
+                    RAISE EXCEPTION 'nein: %', TG_OP;
+                END;
+                $$ LANGUAGE plpgsql;
+
+                DROP TRIGGER IF EXISTS trg ON t;
+
+                CREATE TRIGGER trg
+                    BEFORE UPDATE OR DELETE ON t
+                    FOR EACH ROW EXECUTE FUNCTION f();
+                INSERT INTO t (k) VALUES ('x');
+                """);
+        assertFalse(h2.contains("$$"), h2);
+        assertFalse(h2.contains("EXECUTE FUNCTION"), h2);
+        try (Connection c = DriverManager.getConnection(H2_URL.formatted("trg"), "sa", "")) {
+            RunScript.execute(c, new StringReader("CREATE TABLE t (k VARCHAR(50));\n" + h2));
+            try (ResultSet rs = c.createStatement().executeQuery("SELECT k FROM t")) {
+                assertTrue(rs.next());
+                assertEquals("x", rs.getString(1), h2);
+            }
+        }
+    }
+
+    @Test
     void upsertDoNothingLosesItsConflictClause() {
         String h2 = H2MigrationRewriter.rewrite("INSERT INTO a (t) SELECT t FROM b\nON CONFLICT (t) DO NOTHING;\n");
         assertEquals("INSERT INTO a (t) SELECT t FROM b;\n", h2);

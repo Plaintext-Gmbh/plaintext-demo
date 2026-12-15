@@ -18,6 +18,8 @@ import java.util.regex.Pattern;
  *   <li>Statements using PostgreSQL-only internals ({@code ctid}, {@code setval}, {@code split_part})
  *       only clean up old data and are dropped.</li>
  *   <li>{@code ON CONFLICT … DO NOTHING} is dropped: a fresh database has no conflicting rows.</li>
+ *   <li>PL/pgSQL functions ({@code CREATE FUNCTION … $$ … $$}) and the triggers using them are dropped
+ *       (Karte 2888: the append-only guard of destructive_action_audit; the service-level guard stays).</li>
  *   <li>Partial indexes: a plain index loses its {@code WHERE}, a partial unique index is dropped
  *       (without the condition it would forbid re-creating a soft-deleted row).</li>
  * </ul>
@@ -32,6 +34,10 @@ public final class H2MigrationRewriter {
     // Karte 2827: PostgreSQL-Hash (z.B. requirements V1791865750) als H2-HASH; dort sind Zeichenketten UTF-8.
     private static final Pattern PG_SHA256_HEX = Pattern.compile(
             "(?i)encode\\s*\\(\\s*sha256\\s*\\(\\s*convert_to\\s*\\(\\s*([^,()]+?)\\s*,\\s*'UTF8'\\s*\\)\\s*\\)\\s*,\\s*'hex'\\s*\\)");
+    // Karte 2888: H2 kennt weder PL/pgSQL-Funktionen noch PostgreSQL-Trigger (EXECUTE FUNCTION, DROP TRIGGER … ON).
+    private static final Pattern PG_FUNCTION = Pattern.compile(
+            "(?ism)^[ \\t]*CREATE\\s+(?:OR\\s+REPLACE\\s+)?FUNCTION\\b.*?\\$\\$.*?\\$\\$[^;]*;");
+    private static final Pattern PG_TRIGGER = Pattern.compile("(?im)^[ \\t]*(?:CREATE|DROP)\\s+TRIGGER\\b[^;]*;");
     private static final Pattern PRIMARY_KEY = Pattern.compile("(?i)\\bPRIMARY\\s+KEY\\b");
     private static final Pattern PG_ONLY =Pattern.compile("(?is)\\bctid\\b|\\bsetval\\s*\\(|\\bpg_get_serial_sequence\\s*\\(|\\bsplit_part\\s*\\(");
     private static final Pattern PARTIAL_INDEX = Pattern.compile("(?is)^CREATE\\s+(UNIQUE\\s+)?INDEX\\b(.*?)\\s+WHERE\\s+.*$");
@@ -41,7 +47,9 @@ public final class H2MigrationRewriter {
     }
 
     public static String rewrite(String sql) {
-        String s = DO_BLOCK.matcher(sql).replaceAll(m -> Matcher.quoteReplacement(doBlock(m.group(1))));
+        String s = PG_FUNCTION.matcher(sql).replaceAll("-- H2: PL/pgSQL function dropped");
+        s = PG_TRIGGER.matcher(s).replaceAll("-- H2: PostgreSQL trigger dropped");
+        s = DO_BLOCK.matcher(s).replaceAll(m -> Matcher.quoteReplacement(doBlock(m.group(1))));
         s = ON_CONFLICT_DO_NOTHING.matcher(s).replaceAll("");
         s = PG_SHA256_HEX.matcher(s).replaceAll("LOWER(RAWTOHEX(HASH('SHA-256', $1)))");
         if (!PG_ONLY.matcher(s).find() && !PARTIAL_INDEX_ANYWHERE.matcher(s).find()) {
