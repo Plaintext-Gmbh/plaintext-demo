@@ -99,6 +99,13 @@ class DemoGuardTest {
     void blockedPagesAnswerWithANotice() throws Exception {
         assertTrue(DemoBlockedViewsFilter.isBlocked("/root-api-token.html"));
         assertTrue(DemoBlockedViewsFilter.isBlocked("/sessions.xhtml"));
+        assertTrue(DemoBlockedViewsFilter.isBlocked("/session%73.html"), "encoded spelling of a blocked page");
+        assertTrue(DemoBlockedViewsFilter.isBlocked("/files-links.html"), "creates upload links");
+        assertTrue(DemoBlockedViewsFilter.isBlocked("/nosec/files/upload/token/a.txt"));
+        assertTrue(DemoBlockedViewsFilter.isBlocked("/nosec/files/%75pload/token/a.txt"));
+        assertTrue(DemoBlockedViewsFilter.isBlocked("/mcp"));
+        assertTrue(DemoBlockedViewsFilter.isBlocked("/%6Dcp"));
+        assertFalse(DemoBlockedViewsFilter.isBlocked("/files.html"));
         assertFalse(DemoBlockedViewsFilter.isBlocked("/demo-table.html"));
         assertFalse(DemoBlockedViewsFilter.isBlocked(null));
 
