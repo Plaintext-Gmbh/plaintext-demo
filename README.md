@@ -29,7 +29,7 @@ user settings. (Die frueheren Login-Profile form/oidc fuer Selbsthoster sind mit
 | Module | Purpose |
 |--------|---------|
 | `plaintext-demo-oauth-mock` | Built-in OAuth2/OIDC server (Spring Authorization Server) with configurable users and Keycloak-shaped endpoints below `/oauth-mock` |
-| `plaintext-demo-daten` | Fills an empty database: users, tenants, the OIDC configuration, sample rows, a sample note per account; registers the demo's file store. Also carries the demo protections (`guard`): the write guard, the blocked-pages filter and the outbound guard are always on in the profile `prod`, and the nightly reset (Karte 2096) |
+| `plaintext-demo-daten` | Fills an empty database: users, tenants, the OIDC configuration, sample rows, a sample note per account; registers the demo's file store, writes the sample files and the sample diagram. Also carries the demo protections (`guard`): the write guard, the blocked-pages filter and the outbound guard are always on in the profile `prod`, and the nightly reset (Karte 2096) |
 | [`plaintext-modul-demo`](https://github.com/Plaintext-Gmbh/plaintext-modul-demo) (dependency, from Reposilite) | The demo table — every variant of root's configurable table `pt:tableSettings` |
 
 **H2 instead of PostgreSQL.** plaintext-root writes its Flyway migrations for PostgreSQL. The demo
@@ -45,10 +45,17 @@ a plaintext-root file store of type «Local file» (`LokaleDateiAblage`) below
 `${DEMO_DATA_DIR}/ablagen`; the nightly reset empties that folder and every account gets its sample
 note back.
 
-**Nightly reset.** `demo.reset.cron` (e.g. `0 30 3 * * *`) ends the application with exit code 75
-after leaving the marker `.reset-requested`; the container restarts it, and before the JVM starts
-the slot start.sh deletes the H2 files and the file stores — Flyway and the demo data fill build a
-fresh database. Only meaningful where something restarts the process (the demo instance).
+**Files and diagrams (Karte 3032).** Notes, files and diagrams share one file store, a folder in the slot's own data
+directory; there is no connection to any other storage. Every write goes through `DemoSchranke`: only notes (`.md`) and
+diagrams (`.drawio`, `.svg`, `.png`, libraries `.xml`), at most 2 MB per file, 50 MB and 2000 entries in total. Tools ›
+Files is read-only for visitors, so nobody can publish files or HTML here. Public links are refused by the write guard.
+`DemoDateien` adds the sample files (account `root`, role `files`), the store setting and the sample diagram for both
+tenants at every start if they are missing.
+
+**Nightly reset.** A cron outside the demo (`plaintext-devops/demo-reset`) stops the container, leaves the marker
+`.reset-requested` in its data directory and starts it again; before the JVM starts, the slot's start.sh deletes the H2
+files and the file stores, and Flyway and the demo data build a fresh database. The former in-app job
+(`demo.reset.cron`) still exists, but is off by default.
 
 ## CI and release
 

@@ -31,6 +31,7 @@ class DemoNotizenTest {
 
         DateiAblage a = register.ablage(DemoAblagenRegister.NOTIZEN).orElseThrow();
         a.schreibe("notizen/default/user.md", "x".getBytes(StandardCharsets.UTF_8), "text/markdown");
+        assertThat(a).isInstanceOf(DemoSchranke.class);
         assertThat(Files.readString(tmp.resolve("ablagen/notizen/notizen/default/user.md"))).isEqualTo("x");
     }
 

@@ -34,11 +34,11 @@ public class DemoDatenLoader {
     /** Karte 2418: the own OIDC server of a self-hosted demo (profile login-oidc). */
     static final String OWN_OIDC_NAME = "Own IdP";
 
-    /** username -> roles and mandate. root sees everything, extra is admin of the second mandate. */
+    /** username -> roles and mandate. root sees everything, extra is admin of the second mandate. Karte 3032: Tools › Files needs the role files, also for root. */
     static final Map<String, DemoUser> USERS = Map.of(
-            "root", new DemoUser(Set.of("root", "admin", "user"), MANDAT_DEFAULT),
+            "root", new DemoUser(Set.of("root", "admin", "user", "files"), MANDAT_DEFAULT),
             "admin", new DemoUser(Set.of("admin", "user"), MANDAT_DEFAULT),
-            "user", new DemoUser(Set.of("user"), MANDAT_DEFAULT),
+            "user", new DemoUser(Set.of("user", "drawio"), MANDAT_DEFAULT),
             "extra", new DemoUser(Set.of("admin", "user"), MANDAT_EXTRA));
 
     private final MyUserRepository users;
