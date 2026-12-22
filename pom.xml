@@ -7,8 +7,8 @@
     <parent>
         <groupId>ch.plaintext</groupId>
         <artifactId>plaintext-root-parent</artifactId>
-        <!-- Karte 3032: not above the hull of demo.plaintext.ch (3.163.0), the loader refuses modules with a newer root-min. -->
-        <version>3.163.0</version>
+        <!-- Karte 3032: not above the hull of demo.plaintext.ch (3.180.0), the loader refuses modules with a newer root-min. -->
+        <version>3.180.0</version>
         <relativePath/>
     </parent>
 
@@ -20,7 +20,7 @@
     <description>Public demo application on plaintext-root</description>
 
     <properties>
-        <plaintext-root.version>3.163.0</plaintext-root.version>
+        <plaintext-root.version>3.180.0</plaintext-root.version>
         <!-- Karte 2096: oeffentliches Modul «Notizen» (Plaintext-Gmbh/plaintext-modul-notizen, Reposilite) -->
         <plaintext-modul-notizen.version>1.4.1</plaintext-modul-notizen.version>
         <plaintext-modul-demo.version>1.0.1</plaintext-modul-demo.version>
@@ -46,17 +46,17 @@
                 <version>${plaintext-root.version}</version>
             </dependency>
             <dependency>
-                <!-- Karte 2828: Jackson 3 (tools.jackson) auf die Fassung der Huelle (3.156.0 = 3.3.0, Karte 2876) pinnen;
+                <!-- Karte 2828: Jackson 3 (tools.jackson) auf die Fassung der Huelle (3.180.0 = 3.3.1) pinnen;
                      sonst verlangt der authorization-server 3.1.7 und der Lader bricht ab (Vergleich nur ueber
                      die artifactId, die Huelle liefert jackson-databind 2.22.4 UND 3.2.4). -->
                 <groupId>tools.jackson.core</groupId>
                 <artifactId>jackson-databind</artifactId>
-                <version>3.3.0</version>
+                <version>3.3.1</version>
             </dependency>
             <dependency>
                 <groupId>tools.jackson.core</groupId>
                 <artifactId>jackson-core</artifactId>
-                <version>3.3.0</version>
+                <version>3.3.1</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
