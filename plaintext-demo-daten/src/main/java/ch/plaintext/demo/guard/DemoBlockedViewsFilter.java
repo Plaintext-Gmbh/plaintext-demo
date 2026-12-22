@@ -34,6 +34,7 @@ public class DemoBlockedViewsFilter implements Filter {
             "api-token", "admin-api-token", "root-api-token",   // issue access tokens
             "sessions", "sessioninsights",                     // other visitors' IPs and browsers
             "freigabe-links",                                  // public links to content
+            "files-links",                                     // upload links, stored by JDBC past DemoWriteGuard (Karte 3032)
             "modulauswahl",                                    // runtime module selection
             "adminentities", "rootentities",                   // generic editor for every entity
             "debug");
@@ -64,7 +65,12 @@ public class DemoBlockedViewsFilter implements Filter {
         if (uri == null) {
             return false;
         }
-        String page = uri.substring(uri.lastIndexOf('/') + 1).replaceFirst("\\.(x?html)$", "");
+        // getRequestURI() is still encoded: /session%73.html is the same page.
+        String path = org.springframework.web.util.UriUtils.decode(uri, java.nio.charset.StandardCharsets.UTF_8);
+        if (path.contains("/nosec/files/upload/")) {           // anonymous upload by link
+            return true;
+        }
+        String page = path.substring(path.lastIndexOf('/') + 1).replaceFirst("\\.(x?html)$", "");
         return BLOCKED.contains(page);
     }
 }
