@@ -7,7 +7,7 @@
     <parent>
         <groupId>ch.plaintext</groupId>
         <artifactId>plaintext-root-parent</artifactId>
-        <version>3.163.0</version>
+        <version>3.169.0</version>
         <relativePath/>
     </parent>
 
@@ -19,7 +19,7 @@
     <description>Public demo application on plaintext-root</description>
 
     <properties>
-        <plaintext-root.version>3.163.0</plaintext-root.version>
+        <plaintext-root.version>3.169.0</plaintext-root.version>
         <!-- Karte 2096: oeffentliches Modul «Notizen» (Plaintext-Gmbh/plaintext-modul-notizen, Reposilite) -->
         <plaintext-modul-notizen.version>1.4.1</plaintext-modul-notizen.version>
         <plaintext-modul-demo.version>1.0.1</plaintext-modul-demo.version>
