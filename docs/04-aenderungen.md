@@ -2,6 +2,7 @@
 
 | Datum | Version | Karte | Was und warum |
 |-------|---------|-------|---------------|
+| 22.12.2026 | 1.5.2 | 3032 | drawio 3.3.5: Meldungen und Hinweis der Editor-Seite in der Sprache des Besuchers |
 | 22.12.2026 | 1.5.1 | 3032 | drawio 3.3.4 mit files 1.6.1: Diagramme und Startseite in der Sprache des Besuchers. drawio braucht neu kontakte-api 3.2.0 in der Ablage «demo» |
 | 22.12.2026 | 1.5.1 | 3032 | Upload-Links von files ab 1.6 gesperrt (Seite und Hochladen), `/mcp` gesperrt, gesperrte Seiten auch in kodierter Schreibweise |
 | 22.12.2026 | 1.5.1 | 3032 | Modul-Doku ergänzt, im Jar unter `META-INF/plaintext-doku` |
