@@ -67,7 +67,8 @@ public class DemoBlockedViewsFilter implements Filter {
         }
         // getRequestURI() is still encoded: /session%73.html is the same page.
         String path = org.springframework.web.util.UriUtils.decode(uri, java.nio.charset.StandardCharsets.UTF_8);
-        if (path.contains("/nosec/files/upload/")) {           // anonymous upload by link
+        // Anonymous upload by link; MCP tools, which a normal browser session with its CSRF token may call.
+        if (path.contains("/nosec/files/upload/") || path.equals("/mcp") || path.startsWith("/mcp/")) {
             return true;
         }
         String page = path.substring(path.lastIndexOf('/') + 1).replaceFirst("\\.(x?html)$", "");

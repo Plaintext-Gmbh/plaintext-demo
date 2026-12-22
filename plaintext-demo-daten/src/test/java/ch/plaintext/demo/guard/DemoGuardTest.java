@@ -103,6 +103,8 @@ class DemoGuardTest {
         assertTrue(DemoBlockedViewsFilter.isBlocked("/files-links.html"), "creates upload links");
         assertTrue(DemoBlockedViewsFilter.isBlocked("/nosec/files/upload/token/a.txt"));
         assertTrue(DemoBlockedViewsFilter.isBlocked("/nosec/files/%75pload/token/a.txt"));
+        assertTrue(DemoBlockedViewsFilter.isBlocked("/mcp"));
+        assertTrue(DemoBlockedViewsFilter.isBlocked("/%6Dcp"));
         assertFalse(DemoBlockedViewsFilter.isBlocked("/files.html"));
         assertFalse(DemoBlockedViewsFilter.isBlocked("/demo-table.html"));
         assertFalse(DemoBlockedViewsFilter.isBlocked(null));

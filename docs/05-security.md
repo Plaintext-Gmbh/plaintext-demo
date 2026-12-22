@@ -4,6 +4,8 @@
 - **Schreibschutz:** `DemoWriteGuard` lehnt Änderungen an Einstellungen, Tokens, Freigabe-Links, Anmeldung und den
   Demo-Konten ab. `DemoBlockedViewsFilter` sperrt die Seiten dazu. Upload-Links von files ab 1.6 schreiben per JDBC am
   `DemoWriteGuard` vorbei, darum sperrt der Filter ihre Seite `files-links` und das Hochladen ohne Anmeldung.
+- **MCP:** Der Server steckt in der Hülle, `/mcp` antwortet auch einer Browser-Sitzung mit CSRF-Token. Die Werkzeuge
+  verlangen einen Token-Scope, der Filter sperrt `/mcp` zusätzlich ganz.
 - **Ablage:** ein Ordner im eigenen Datenverzeichnis, keine Verbindung nach aussen. `DemoSchranke` erlaubt nur Notizen
   (`.md`) und Diagramme (`.drawio`, `.svg`, `.png`, `.xml`), 2 MB je Datei, 50 MB und 2000 Einträge gesamt. Dateien sind nur
   lesbar, HTML kommt nie hinein. SVG liefert drawio mit `sandbox` und `nosniff` aus.
