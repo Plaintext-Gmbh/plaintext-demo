@@ -17,7 +17,8 @@ import java.util.Optional;
  * The demo's only file store (card 2096): «Lokale Datei» from plaintext-root, a folder in the demo's data
  * directory. The public demo leaves out plaintext-admin-sidecars (where stores are normally set up under
  * Root → Sidecars), so it registers this one store itself; the notes module finds it through
- * {@link DateiAblagenRegister} and, as the only store, uses it without any setting.
+ * {@link DateiAblagenRegister} and, as the only store, uses it without any setting. Karte 3032: files and diagrams
+ * live in the same folder, behind the limits of {@link DemoSchranke}.
  */
 @Component
 public class DemoAblagenRegister implements DateiAblagenRegister {
@@ -43,10 +44,15 @@ public class DemoAblagenRegister implements DateiAblagenRegister {
             return Optional.empty();
         }
         try {
-            return Optional.of(LokaleDateiAblage.unter(NOTIZEN, basis, "notizen"));
+            return Optional.of(new DemoSchranke(roh()));
         } catch (IOException e) {
             log.warn("plaintext-demo: file store {} not usable: {}", NOTIZEN, e.getMessage());
             return Optional.empty();
         }
+    }
+
+    /** The folder without the limits of {@link DemoSchranke}, only for the sample data at start. */
+    DateiAblage roh() throws IOException {
+        return LokaleDateiAblage.unter(NOTIZEN, basis, "notizen");
     }
 }

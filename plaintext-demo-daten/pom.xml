@@ -29,6 +29,14 @@
             <version>${plaintext-modul-notizen.version}</version>
         </dependency>
         <dependency>
+            <!-- Karte 3032: sample diagram and store setting of the diagrams module. Provided: the instance selects the
+                 module itself (plaintext-config, auswahl.yaml), no braucht= on a fixed version. -->
+            <groupId>ch.plaintext</groupId>
+            <artifactId>plaintext-modul-drawio</artifactId>
+            <version>${plaintext-modul-drawio.version}</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
             <groupId>ch.plaintext</groupId>
             <artifactId>plaintext-root-webapp</artifactId>
             <scope>provided</scope>
@@ -48,6 +56,13 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <!-- Karte 3032: H2MigrationRewriterTest runs drawio's migrations too, one of them needs freigabe_link. -->
+            <groupId>ch.plaintext</groupId>
+            <artifactId>plaintext-modul-freigabe</artifactId>
+            <version>4.0.0</version>
             <scope>test</scope>
         </dependency>
         <dependency>

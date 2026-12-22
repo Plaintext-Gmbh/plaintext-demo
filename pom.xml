@@ -7,7 +7,8 @@
     <parent>
         <groupId>ch.plaintext</groupId>
         <artifactId>plaintext-root-parent</artifactId>
-        <version>3.169.0</version>
+        <!-- Karte 3032: not above the hull of demo.plaintext.ch (3.163.0), the loader refuses modules with a newer root-min. -->
+        <version>3.163.0</version>
         <relativePath/>
     </parent>
 
@@ -19,10 +20,12 @@
     <description>Public demo application on plaintext-root</description>
 
     <properties>
-        <plaintext-root.version>3.169.0</plaintext-root.version>
+        <plaintext-root.version>3.163.0</plaintext-root.version>
         <!-- Karte 2096: oeffentliches Modul «Notizen» (Plaintext-Gmbh/plaintext-modul-notizen, Reposilite) -->
         <plaintext-modul-notizen.version>1.4.1</plaintext-modul-notizen.version>
         <plaintext-modul-demo.version>1.0.1</plaintext-modul-demo.version>
+        <!-- Karte 3032: same version as plaintext-config/plaintext-demo/config/auswahl.yaml -->
+        <plaintext-modul-drawio.version>3.1.7</plaintext-modul-drawio.version>
     </properties>
 
     <modules>

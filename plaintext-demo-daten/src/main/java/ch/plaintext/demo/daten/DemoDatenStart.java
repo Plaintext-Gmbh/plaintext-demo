@@ -13,10 +13,12 @@ public class DemoDatenStart implements SmartInitializingSingleton {
 
     private final DemoDatenLoader loader;
     private final DemoNotizen notizen;
+    private final DemoDateien dateien;
 
-    public DemoDatenStart(DemoDatenLoader loader, DemoNotizen notizen) {
+    public DemoDatenStart(DemoDatenLoader loader, DemoNotizen notizen, DemoDateien dateien) {
         this.loader = loader;
         this.notizen = notizen;
+        this.dateien = dateien;
     }
 
     @Override
@@ -26,5 +28,6 @@ public class DemoDatenStart implements SmartInitializingSingleton {
         DemoDatenLoader.USERS.forEach((name, user) -> mandate.put(name, user.mandat()));
         org.slf4j.LoggerFactory.getLogger(DemoDatenStart.class)
                 .info("plaintext-demo: {} sample note(s) written", notizen.beispielnotizen(mandate));
+        dateien.fill();
     }
 }
