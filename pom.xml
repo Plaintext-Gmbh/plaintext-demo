@@ -25,7 +25,7 @@
         <plaintext-modul-notizen.version>1.4.3</plaintext-modul-notizen.version>
         <plaintext-modul-demo.version>1.0.1</plaintext-modul-demo.version>
         <!-- Karte 3032: same version as plaintext-config/plaintext-demo/config/auswahl.yaml -->
-        <plaintext-modul-drawio.version>3.3.6</plaintext-modul-drawio.version>
+        <plaintext-modul-drawio.version>3.4.0</plaintext-modul-drawio.version>
     </properties>
 
     <modules>

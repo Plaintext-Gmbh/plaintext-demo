@@ -3,6 +3,7 @@ package ch.plaintext.demo.daten;
 import ch.plaintext.ablagen.DateiAblage;
 import ch.plaintext.drawio.entity.Diagramm;
 import ch.plaintext.drawio.entity.DrawioEinstellung;
+import ch.plaintext.drawio.entity.Stockwerk;
 import ch.plaintext.drawio.export.BildExport;
 import ch.plaintext.drawio.repository.DiagrammRepository;
 import ch.plaintext.drawio.repository.DrawioEinstellungRepository;
@@ -30,9 +31,19 @@ public class DemoDateien {
     static final String DATEIEN_VON = "root";
     static final List<String> DATEIEN = List.of("Welcome.md", "Examples/Meeting notes.md", "Examples/Products.csv",
             "Examples/plaintext-root overview.png");
-    static final String DIAGRAMM = "plaintext-root overview";
+    /** Project of the made-up samples on the page «Projekt im Raum» (Karte 3108). */
+    static final String PROJEKT = "Bike shop";
+    static final List<Beispiel> DIAGRAMME = List.of(
+            new Beispiel("plaintext-root overview", "Sample diagram: how an application on plaintext-root is built.", null, null),
+            new Beispiel("Bike shop overview", "Sample: the shop and everybody around it.", PROJEKT, Stockwerk.KONTEXT),
+            new Beispiel("Online shop", "Sample: the parts of the online shop.", PROJEKT, Stockwerk.BAUSTEIN),
+            new Beispiel("Workshop", "Sample: the parts of the workshop.", PROJEKT, Stockwerk.BAUSTEIN),
+            new Beispiel("Order process", "Sample: an order from receipt to shipping.", PROJEKT, Stockwerk.DETAIL));
     static final String ORDNER = "drawio";
     private static final String QUELLE = "/demo-dateien/";
+
+    record Beispiel(String name, String beschreibung, String projekt, Stockwerk stockwerk) {
+    }
 
     private final DemoAblagenRegister register;
     private final DrawioEinstellungRepository einstellungen;
@@ -57,7 +68,10 @@ public class DemoDateien {
                 }
             }
             for (String mandat : List.of(DemoDatenLoader.MANDAT_DEFAULT, DemoDatenLoader.MANDAT_EXTRA)) {
-                neu += diagramm(ablage, mandat);
+                einstellung(ablage, mandat);
+                for (Beispiel b : DIAGRAMME) {
+                    neu += diagramm(ablage, mandat, b);
+                }
             }
             log.info("plaintext-demo: {} sample file(s) and diagram(s) written", neu);
         } catch (IOException | RuntimeException e) {
@@ -65,7 +79,7 @@ public class DemoDateien {
         }
     }
 
-    private int diagramm(DateiAblage ablage, String mandat) throws IOException {
+    private void einstellung(DateiAblage ablage, String mandat) {
         if (einstellungen.findFirstByMandatAndDeletedFalseOrderByIdAsc(mandat).isEmpty()) {
             DrawioEinstellung e = new DrawioEinstellung();
             e.setMandat(mandat);
@@ -73,18 +87,23 @@ public class DemoDateien {
             e.setOrdner(ORDNER);
             einstellungen.save(e);
         }
-        String pfad = ORDNER + "/" + mandat + "/" + DIAGRAMM;
+    }
+
+    private int diagramm(DateiAblage ablage, String mandat, Beispiel b) throws IOException {
+        String pfad = ORDNER + "/" + mandat + "/" + b.name();
         if (diagramme.findByPfadAndMandatAndDeletedFalse(pfad + ".drawio", mandat).isPresent()) {
             return 0;
         }
-        byte[] xml = lies("drawio/" + DIAGRAMM + ".drawio");
+        byte[] xml = lies("drawio/" + b.name() + ".drawio");
         ablage.schreibe(pfad + ".drawio", xml, "application/vnd.jgraph.mxfile");
         ablage.schreibe(pfad + ".svg", BildExport.exportiere(new String(xml, StandardCharsets.UTF_8), BildExport.Format.SVG),
                 "image/svg+xml");
         Diagramm d = new Diagramm();
         d.setMandat(mandat);
-        d.setName(DIAGRAMM);
-        d.setBeschreibung("Sample diagram: how an application on plaintext-root is built.");
+        d.setName(b.name());
+        d.setBeschreibung(b.beschreibung());
+        d.setProjekt(b.projekt());
+        d.setStockwerk(b.stockwerk() == null ? null : b.stockwerk().wert());
         d.setAblageName(ablage.name());
         d.setPfad(pfad + ".drawio");
         d.setBildPfad(pfad + ".svg");
