@@ -2,6 +2,7 @@
 
 | Datum | Version | Karte | Was und warum |
 |-------|---------|-------|---------------|
+| 23.12.2026 | 1.6.20 | 3072, 3103 | drawio 3.3.9 (mit files 1.7.0: jeder Ordner der Ablage gehört genau einem Login) und plaintext-modul-demo 1.0.2. In der Instanz nur zusammen mit dieser Version wechseln. Eigene Linie ab 1.6.2 für demo.plaintext.ch: **1.6.3 (Karte 3095, Tokens `ui:…`) ist hier nicht enthalten.** Das nächste Release ab `main` ist 1.7.0 oder höher |
 | 23.12.2026 | 1.6.2 | 3045 | drawio 3.3.6 (mit files 1.6.2) und notizen 1.4.3: Seiten auf der UI-Grundlage. In der Instanz nur zusammen mit dieser Version wechseln |
 | 23.12.2026 | 1.6.0 | 3056 | Neues Modul `plaintext-z-demo-schutz`: Schreibschutz, ausgeschaltete Seiten und H2 aus `plaintext-z-demo-daten` herausgelöst, damit eine zweite öffentliche Demo sie ohne die Beispieldaten nutzen kann. `plaintext-z-demo-daten` zieht das Modul mit. Schalter `demo.selbst-startbar` (Vorgabe true) für den Hinweis «selber starten», `demo.erlaubte-seiten` (Vorgabe leer) für eine Liste erlaubter Seiten. Die freie Links-Seite von `plaintext-z-links` ist nur lesbar |
 | 23.12.2026 | 1.5.5 | 3056 | Seiten zum Einrichten und Betreiben der Instanz sind in der Demo ausgeschaltet (Module, Konten, Rollen, Mandate, Einstellungen, Übersetzungen, Mailvorlagen, Aufgaben, Betriebsdaten) |
