@@ -37,6 +37,7 @@ public class DemoBlockedViewsFilter implements Filter {
             "files-links",                                     // upload links, stored by JDBC past DemoWriteGuard (Karte 3032)
             "modulauswahl",                                    // runtime module selection
             "adminentities", "rootentities",                   // generic editor for every entity
+            "mandatemenu", "loeschung",                        // menu of a tenant, end of a tenant
             "debug");
 
     @Override
@@ -65,13 +66,14 @@ public class DemoBlockedViewsFilter implements Filter {
         if (uri == null) {
             return false;
         }
-        // getRequestURI() is still encoded: /session%73.html is the same page.
-        String path = org.springframework.web.util.UriUtils.decode(uri, java.nio.charset.StandardCharsets.UTF_8);
-        // Anonymous upload by link; MCP tools, which a normal browser session with its CSRF token may call.
-        if (path.contains("/nosec/files/upload/") || path.equals("/mcp") || path.startsWith("/mcp/")) {
+        // getRequestURI() is raw: compare the page itself, without path parameters, encoding, repeated slashes, case or ending.
+        String path = org.springframework.web.util.UriUtils.decode(uri.replaceAll(";[^/]*", ""), java.nio.charset.StandardCharsets.UTF_8)
+                .replaceAll("/+", "/").replaceFirst("(?<=.)/$", "").toLowerCase(java.util.Locale.ROOT);
+        // Anonymous upload by link; MCP tools, which a normal browser session with its CSRF token may call; diagnostics.
+        if (path.contains("/nosec/files/upload/") || path.equals("/mcp") || path.startsWith("/mcp/") || path.startsWith("/debug/")) {
             return true;
         }
-        String page = path.substring(path.lastIndexOf('/') + 1).replaceFirst("\\.(x?html)$", "");
+        String page = path.substring(path.lastIndexOf('/') + 1).replaceFirst("\\..*$", "");
         return BLOCKED.contains(page);
     }
 }
