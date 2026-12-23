@@ -47,7 +47,9 @@ public class DemoWriteGuard implements PreInsertEventListener, PreUpdateEventLis
 
     @Override
     public boolean onPreInsert(PreInsertEvent event) {
-        check(event.getEntity(), "create", READ_ONLY);
+        if (!isUiToken(event.getEntity())) {
+            check(event.getEntity(), "create", READ_ONLY);
+        }
         return false;
     }
 
@@ -127,9 +129,21 @@ public class DemoWriteGuard implements PreInsertEventListener, PreUpdateEventLis
         return DEMO_ACCOUNTS.contains(username(entity));
     }
 
+    /**
+     * Karte 3095: schuetu's tournament apps get a token of their own when opened. root accepts a {@code ui:} token only on the
+     * paths listed for it, never on /mcp or the REST API; the page where a visitor could name a token is blocked.
+     */
+    private static boolean isUiToken(Object entity) {
+        return entity != null && "ApiToken".equals(entity.getClass().getSimpleName()) && text(entity, "getTokenName").startsWith("ui:");
+    }
+
     private static String username(Object user) {
+        return text(user, "getUsername");
+    }
+
+    private static String text(Object entity, String getter) {
         try {
-            return String.valueOf(user.getClass().getMethod("getUsername").invoke(user));
+            return String.valueOf(entity.getClass().getMethod(getter).invoke(entity));
         } catch (ReflectiveOperationException e) {
             return "";
         }

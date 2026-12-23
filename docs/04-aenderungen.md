@@ -2,6 +2,7 @@
 
 | Datum | Version | Karte | Was und warum |
 |-------|---------|-------|---------------|
+| 23.12.2026 | 1.6.3 | 3095 | `H2MigrationRewriter` versteht die Schreibweise von `pg_dump` (Schülerturnier). `DemoWriteGuard` lässt Tokens mit Namen `ui:…` anlegen, die root nur auf eigens freigegebenen Pfaden annimmt; alle anderen Tokens bleiben gesperrt |
 | 23.12.2026 | 1.6.2 | 3045 | drawio 3.3.6 (mit files 1.6.2) und notizen 1.4.3: Seiten auf der UI-Grundlage. In der Instanz nur zusammen mit dieser Version wechseln |
 | 23.12.2026 | 1.6.0 | 3056 | Neues Modul `plaintext-z-demo-schutz`: Schreibschutz, ausgeschaltete Seiten und H2 aus `plaintext-z-demo-daten` herausgelöst, damit eine zweite öffentliche Demo sie ohne die Beispieldaten nutzen kann. `plaintext-z-demo-daten` zieht das Modul mit. Schalter `demo.selbst-startbar` (Vorgabe true) für den Hinweis «selber starten», `demo.erlaubte-seiten` (Vorgabe leer) für eine Liste erlaubter Seiten. Die freie Links-Seite von `plaintext-z-links` ist nur lesbar |
 | 23.12.2026 | 1.5.5 | 3056 | Seiten zum Einrichten und Betreiben der Instanz sind in der Demo ausgeschaltet (Module, Konten, Rollen, Mandate, Einstellungen, Übersetzungen, Mailvorlagen, Aufgaben, Betriebsdaten) |
