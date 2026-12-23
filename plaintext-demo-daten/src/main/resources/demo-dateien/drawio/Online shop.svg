@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="580" height="440" viewBox="0 0 580 440">
+<defs><marker id="pfeil-0" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#666666"/></marker><marker id="pfeil-1" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#999999"/></marker></defs>
+<rect x="0" y="0" width="580" height="440" fill="#FFFFFF"/>
+<g font-family="Helvetica, Arial, sans-serif">
+<polyline fill="none" points="292,120 292,180 " stroke="#666666" stroke-width="1" marker-end="url(#pfeil-0)"/>
+<polyline fill="none" points="292,220 292,280 " stroke="#666666" stroke-width="1" marker-end="url(#pfeil-0)"/>
+<polyline fill="none" points="467.50,120 311.50,280 " stroke="#999999" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#pfeil-1)"/>
+<polyline fill="none" points="292,320 292,380 " stroke="#666666" stroke-width="1" marker-end="url(#pfeil-0)"/>
+<g data-cell-id="titel" data-name="Online shop"><rect x="230" y="20" width="330" height="40" fill="none" stroke="none"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="bold" fill="#000000"><tspan x="395" y="40">Online shop</tspan></text>
+</g>
+<g data-cell-id="legende" data-name="Legend"><rect x="20" y="80" width="150" height="26" fill="none" stroke="none"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="bold" fill="#000000"><tspan x="95" y="93">Legend</tspan></text>
+</g>
+<g data-cell-id="legende-0" data-name="Shop"><rect x="20" y="110" width="150" height="26" rx="3.90" ry="3.90" fill="#DAE8FC" stroke="#6C8EBF"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="12" fill="#000000"><tspan x="95" y="123">Shop</tspan></text>
+</g>
+<g data-cell-id="legende-1" data-name="Data"><rect x="20" y="142" width="150" height="26" rx="3.90" ry="3.90" fill="#D5E8D4" stroke="#82B366"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="12" fill="#000000"><tspan x="95" y="155">Data</tspan></text>
+</g>
+<g data-cell-id="n-k" data-name="Catalogue"><rect x="237" y="80" width="110" height="40" fill="#DAE8FC" stroke="#6C8EBF"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="12" fill="#000000"><tspan x="292" y="100">Catalogue</tspan></text>
+</g>
+<g data-cell-id="n-w" data-name="Cart"><rect x="237" y="180" width="110" height="40" fill="#DAE8FC" stroke="#6C8EBF"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="12" fill="#000000"><tspan x="292" y="200">Cart</tspan></text>
+</g>
+<g data-cell-id="n-o" data-name="Order"><rect x="237" y="280" width="110" height="40" fill="#DAE8FC" stroke="#6C8EBF"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="12" fill="#000000"><tspan x="292" y="300">Order</tspan></text>
+</g>
+<g data-cell-id="n-u" data-name="Customer account"><rect x="414" y="80" width="146" height="40" fill="#DAE8FC" stroke="#6C8EBF"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="12" fill="#000000"><tspan x="487" y="100">Customer account</tspan></text>
+</g>
+<g data-cell-id="n-d" data-name="Shop database"><rect x="230" y="380" width="124" height="40" fill="#D5E8D4" stroke="#82B366"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="12" fill="#000000"><tspan x="292" y="400">Shop database</tspan></text>
+</g>
+<rect x="264.80" y="141.40" width="54.40" height="17.20" fill="#FFFFFF"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="11" fill="#000000"><tspan x="292" y="150">add bike</tspan></text>
+<rect x="261.78" y="241.40" width="60.45" height="17.20" fill="#FFFFFF"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="11" fill="#000000"><tspan x="292" y="250">check out</tspan></text>
+<rect x="365.33" y="191.40" width="48.35" height="17.20" fill="#FFFFFF"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="11" fill="#000000"><tspan x="389.50" y="200">address</tspan></text>
+<rect x="270.85" y="341.40" width="42.30" height="17.20" fill="#FFFFFF"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="11" fill="#000000"><tspan x="292" y="350">stores</tspan></text>
+</g>
+</svg>

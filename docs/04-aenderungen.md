@@ -2,6 +2,7 @@
 
 | Datum | Version | Karte | Was und warum |
 |-------|---------|-------|---------------|
+| 24.12.2026 | 1.6.23 und ab 1.7.0 | 3108 | Vier Beispiel-Diagramme des erfundenen Projekts «Bike shop» für «Projekt im Raum», in beiden Mandaten, je mit fertigem Bild im Jar. Braucht drawio mit den Spalten `projekt` und `stockwerk` (3.3.8 hat sie), sinnvoll ab 3.4.0. Linie ab 1.6.2, ohne Karte 3095 |
 | 23.12.2026 | 1.7.0 (Linie ab 1.6.2: 1.6.22) | 3130 | `plaintext-z-demo-daten` ist nicht mehr an eine drawio-Fassung gebunden: `DemoDateien` schreibt Einstellung und Beispiel per SQL, drawio steht nur noch im Scope `test`. Die Instanz wechselt drawio ohne neues Demo-Release. Das Bild des Beispiels liegt fertig im Jar |
 | 23.12.2026 | 1.6.3 | 3095 | `H2MigrationRewriter` versteht die Schreibweise von `pg_dump` (Schülerturnier). `DemoWriteGuard` lässt Tokens mit Namen `ui:…` anlegen, die root nur auf eigens freigegebenen Pfaden annimmt; alle anderen Tokens bleiben gesperrt |
 | 23.12.2026 | 1.6.2 | 3045 | drawio 3.3.6 (mit files 1.6.2) und notizen 1.4.3: Seiten auf der UI-Grundlage. In der Instanz nur zusammen mit dieser Version wechseln |
