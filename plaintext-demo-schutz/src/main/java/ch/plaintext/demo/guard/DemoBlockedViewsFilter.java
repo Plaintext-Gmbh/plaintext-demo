@@ -18,6 +18,7 @@ public class DemoBlockedViewsFilter implements Filter {
     static final String TITLE = "In der öffentlichen Demo nicht verfügbar";
     static final String TEXT = "Hier sind alle mit denselben Demo-Konten angemeldet, darum ist diese Seite ausgeschaltet. "
             + "Starten Sie plaintext-demo auf Ihrem eigenen Rechner, um sie auszuprobieren.";
+    static final String TEXT_SHORT = "Hier sind alle mit denselben Demo-Konten angemeldet, darum ist diese Seite ausgeschaltet.";
     static final String BACK = "Zurück zur Demo";
     static final String ABOUT = "Über plaintext-demo";
 
@@ -48,6 +49,13 @@ public class DemoBlockedViewsFilter implements Filter {
     private static final java.util.regex.Pattern BLOCKED_PATH =
             java.util.regex.Pattern.compile("/nosec/files/upload/|^/mcp(/|$)|^/debug/|^/api/i18n/|/includes/");
 
+    /** Pages of the faces servlet, not its resources (/jakarta.faces.resource/x.css.xhtml). */
+    private static final java.util.regex.Pattern VIEW =
+            java.util.regex.Pattern.compile("^(?!/jakarta\\.faces\\.resource/)(/faces/.*|.*\\.(html?|xhtml|jsf|faces))$");
+
+    /** Karte 3056: if set (demo.erlaubte-seiten), every other page is off, also one that a new module version brings along. */
+    static volatile Set<String> allowed = Set.of();
+
     @Override
     public void doFilter(ServletRequest req, ServletResponse res, FilterChain chain) throws IOException, ServletException {
         if (req instanceof HttpServletRequest request && res instanceof HttpServletResponse response
@@ -59,8 +67,9 @@ public class DemoBlockedViewsFilter implements Filter {
             String title = esc(t.apply(TITLE));
             response.getWriter().write("<!DOCTYPE html><html lang=\"" + esc(lang) + "\"><head><meta charset=\"utf-8\"><title>"
                     + title + "</title></head><body style=\"font-family:system-ui,sans-serif;max-width:560px;margin:80px auto;line-height:1.5\">"
-                    + "<h1>" + title + "</h1><p>" + esc(t.apply(TEXT)) + "</p><p><a href=\"index.html\">" + esc(t.apply(BACK))
-                    + "</a> &middot; <a href=\"" + about + "\">" + esc(t.apply(ABOUT)) + "</a></p></body></html>");
+                    + "<h1>" + title + "</h1><p>" + esc(t.apply(DemoWriteGuard.selfHostable ? TEXT : TEXT_SHORT)) + "</p><p><a href=\"index.html\">" + esc(t.apply(BACK))
+                    + "</a>" + (DemoWriteGuard.selfHostable ? " &middot; <a href=\"" + about + "\">" + esc(t.apply(ABOUT)) + "</a>" : "")
+                    + "</p></body></html>");
             return;
         }
         chain.doFilter(req, res);
@@ -78,6 +87,7 @@ public class DemoBlockedViewsFilter implements Filter {
         String path = org.springframework.web.util.UriUtils.decode(uri.replaceAll(";[^/]*", ""), java.nio.charset.StandardCharsets.UTF_8)
                 .replaceAll("/+", "/").replaceFirst("(?<=.)/$", "").toLowerCase(java.util.Locale.ROOT);
         String page = path.substring(path.lastIndexOf('/') + 1).replaceFirst("\\..*$", "");
-        return BLOCKED_PATH.matcher(path).find() || BLOCKED.contains(page);
+        return BLOCKED_PATH.matcher(path).find() || BLOCKED.contains(page)
+                || !allowed.isEmpty() && VIEW.matcher(path).matches() && !allowed.contains(page);
     }
 }

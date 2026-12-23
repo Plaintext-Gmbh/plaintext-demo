@@ -30,6 +30,7 @@
 
     <modules>
         <module>plaintext-demo-oauth-mock</module>
+        <module>plaintext-demo-schutz</module>
         <module>plaintext-demo-daten</module>
     </modules>
 

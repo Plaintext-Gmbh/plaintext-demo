@@ -33,7 +33,8 @@ public class DemoWriteGuard implements PreInsertEventListener, PreUpdateEventLis
             "MailTemplate", "MailTemplateModuleConfiguration", "CronConfigEntity", "ModuleConfig",
             "ModulesModuleConfiguration", "SettingsModuleConfiguration", "Rollenzuteilung", "ApiToken",
             "ApiTokenModuleConfiguration", "FreigabeLink", "FreigabeLinkModuleConfiguration",
-            "RegistrationToken", "MagicLinkToken", "PasswordResetToken");
+            "RegistrationToken", "MagicLinkToken", "PasswordResetToken",
+            "Page");   // Karte 3056: free links page of plaintext-z-links, a visitor could send the next one anywhere
     /** root creates missing translations as X_ placeholders while rendering; editing them is blocked. */
     static final Set<String> NO_CHANGE = Set.of("I18nTranslation");
     static final Set<String> DEMO_ACCOUNTS = Set.of("root", "admin", "user", "extra");
@@ -41,6 +42,8 @@ public class DemoWriteGuard implements PreInsertEventListener, PreUpdateEventLis
     static final Set<String> DEMO_ACCOUNT_MAY_CHANGE = Set.of("oidcSubject", "startpage");
 
     static volatile boolean enabled = true;
+    /** Karte 3056: false for a demo that visitors cannot start themselves (demo.selbst-startbar), it drops the hint to do so. */
+    static volatile boolean selfHostable = true;
 
     @Override
     public boolean onPreInsert(PreInsertEvent event) {
@@ -144,6 +147,7 @@ public class DemoWriteGuard implements PreInsertEventListener, PreUpdateEventLis
     public static class DemoReadOnlyException extends RuntimeException {
         public static final String KEY = "In der öffentlichen Demo nicht möglich";
         public static final String HINT = "Die Demo wird jede Nacht zurückgesetzt. Lokal gestartet lässt sich alles ausprobieren.";
+        public static final String HINT_RESET = "Die Demo wird jede Nacht zurückgesetzt.";
         private final String detail;
 
         public DemoReadOnlyException(String detail) {
