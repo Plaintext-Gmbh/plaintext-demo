@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="898" height="420" viewBox="0 0 898 420">
+<defs><marker id="pfeil-0" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#666666"/></marker></defs>
+<rect x="0" y="0" width="898" height="420" fill="#FFFFFF"/>
+<g font-family="Helvetica, Arial, sans-serif">
+<polyline fill="none" points="768,240 638,240 " stroke="#666666" stroke-width="1" marker-end="url(#pfeil-0)"/>
+<polyline fill="none" points="519.43,120 361.57,185 " stroke="#666666" stroke-width="1" marker-end="url(#pfeil-0)"/>
+<polyline fill="none" points="498,230.39 368,212.55 " stroke="#666666" stroke-width="1" marker-end="url(#pfeil-0)"/>
+<polyline fill="none" points="342.14,225 538.86,360 " stroke="#666666" stroke-width="1" marker-end="url(#pfeil-0)"/>
+<polyline fill="none" points="498,249.11 368,266.02 " stroke="#666666" stroke-width="1" marker-end="url(#pfeil-0)"/>
+<g data-cell-id="titel" data-name="Bike shop overview"><rect x="230" y="20" width="648" height="40" fill="none" stroke="none"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="bold" fill="#000000"><tspan x="554" y="40">Bike shop overview</tspan></text>
+</g>
+<g data-cell-id="legende" data-name="Legend"><rect x="20" y="80" width="150" height="26" fill="none" stroke="none"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="bold" fill="#000000"><tspan x="95" y="93">Legend</tspan></text>
+</g>
+<g data-cell-id="legende-0" data-name="Bike shop"><rect x="20" y="110" width="150" height="26" rx="3.90" ry="3.90" fill="#DAE8FC" stroke="#6C8EBF"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="12" fill="#000000"><tspan x="95" y="123">Bike shop</tspan></text>
+</g>
+<g data-cell-id="legende-1" data-name="People"><rect x="20" y="142" width="150" height="26" rx="3.90" ry="3.90" fill="#D5E8D4" stroke="#82B366"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="12" fill="#000000"><tspan x="95" y="155">People</tspan></text>
+</g>
+<g data-cell-id="legende-2" data-name="Outside"><rect x="20" y="174" width="150" height="26" rx="3.90" ry="3.90" fill="#FFE6CC" stroke="#D79B00"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="12" fill="#000000"><tspan x="95" y="187">Outside</tspan></text>
+</g>
+<g data-cell-id="n-s" data-name="Online shop"><rect x="498" y="210" width="140" height="60" rx="9" ry="9" fill="#DAE8FC" stroke="#6C8EBF"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="16" font-weight="bold" fill="#000000"><tspan x="568" y="240">Online shop</tspan></text>
+</g>
+<g data-cell-id="n-r" data-name="Workshop"><rect x="258" y="185" width="110" height="40" rx="6" ry="6" fill="#DAE8FC" stroke="#6C8EBF"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="12" fill="#000000"><tspan x="313" y="205">Workshop</tspan></text>
+</g>
+<g data-cell-id="n-c" data-name="Customer"><ellipse cx="823" cy="240" rx="55" ry="20" fill="#D5E8D4" stroke="#82B366"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="12" fill="#000000"><tspan x="823" y="240">Customer</tspan></text>
+</g>
+<g data-cell-id="n-m" data-name="Mechanic"><ellipse cx="568" cy="100" rx="55" ry="20" fill="#D5E8D4" stroke="#82B366"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="12" fill="#000000"><tspan x="568" y="100">Mechanic</tspan></text>
+</g>
+<g data-cell-id="n-l" data-name="Parts supplier"><rect x="502.50" y="360" width="131" height="40" fill="#FFE6CC" stroke="#D79B00"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="12" fill="#000000"><tspan x="568" y="380">Parts supplier</tspan></text>
+</g>
+<g data-cell-id="n-b" data-name="Payment service"><ellipse cx="299" cy="275" rx="69" ry="20" fill="#FFE6CC" stroke="#D79B00"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="12" fill="#000000"><tspan x="299" y="275">Payment service</tspan></text>
+</g>
+<rect x="660.68" y="231.40" width="84.65" height="17.20" fill="#FFFFFF"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="11" fill="#000000"><tspan x="703" y="240">orders a bike</tspan></text>
+<rect x="398.18" y="143.90" width="84.65" height="17.20" fill="#FFFFFF"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="11" fill="#000000"><tspan x="440.50" y="152.50">plans repairs</tspan></text>
+<rect x="399.75" y="212.87" width="66.50" height="17.20" fill="#FFFFFF"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="11" fill="#000000"><tspan x="433" y="221.47">hands over</tspan></text>
+<rect x="401.20" y="283.90" width="78.60" height="17.20" fill="#FFFFFF"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="11" fill="#000000"><tspan x="440.50" y="292.50">orders parts</tspan></text>
+<rect x="381.60" y="248.97" width="102.80" height="17.20" fill="#FFFFFF"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="11" fill="#000000"><tspan x="433" y="257.57">charges the card</tspan></text>
+</g>
+</svg>

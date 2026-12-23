@@ -29,7 +29,7 @@ user settings. (Die frueheren Login-Profile form/oidc fuer Selbsthoster sind mit
 | Module | Purpose |
 |--------|---------|
 | `plaintext-demo-oauth-mock` | Built-in OAuth2/OIDC server (Spring Authorization Server) with configurable users and Keycloak-shaped endpoints below `/oauth-mock` |
-| `plaintext-demo-daten` | Fills an empty database: users, tenants, the OIDC configuration, sample rows, a sample note per account; registers the demo's file store, writes the sample files and the sample diagram, and the nightly reset (Karte 2096) |
+| `plaintext-demo-daten` | Fills an empty database: users, tenants, the OIDC configuration, sample rows, a sample note per account; registers the demo's file store, writes the sample files and the sample diagrams, and the nightly reset (Karte 2096) |
 | `plaintext-demo-schutz` | The demo protections (`guard`): the write guard, the blocked-pages filter and the outbound guard are always on in the profile `prod`. Also H2 as the database (`h2`). No sample data, so other public demos can use it |
 | [`plaintext-modul-demo`](https://github.com/Plaintext-Gmbh/plaintext-modul-demo) (dependency, from Reposilite) | The demo table — every variant of root's configurable table `pt:tableSettings` |
 
@@ -50,8 +50,9 @@ note back.
 directory; there is no connection to any other storage. Every write goes through `DemoSchranke`: only notes (`.md`) and
 diagrams (`.drawio`, `.svg`, `.png`, libraries `.xml`), at most 2 MB per file, 50 MB and 2000 entries in total. Tools ›
 Files is read-only for visitors, so nobody can publish files or HTML here. Public links are refused by the write guard.
-`DemoDateien` adds the sample files (account `root`, role `files`), the store setting and the sample diagram for both
-tenants at every start if they are missing.
+`DemoDateien` adds the sample files (account `root`, role `files`), the store setting and the sample diagrams for both
+tenants at every start if they are missing. Four of them belong to the made-up project «Bike shop» and fill the page
+«Projekt im Raum» (Karte 3108).
 
 **Nightly reset.** A cron outside the demo (`plaintext-devops/demo-reset`) stops the container, leaves the marker
 `.reset-requested` in its data directory and starts it again; before the JVM starts, the slot's start.sh deletes the H2

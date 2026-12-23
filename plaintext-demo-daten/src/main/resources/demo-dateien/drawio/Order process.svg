@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="318" height="540" viewBox="0 0 318 540">
+<defs><marker id="pfeil-0" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#666666"/></marker></defs>
+<rect x="0" y="0" width="318" height="540" fill="#FFFFFF"/>
+<g font-family="Helvetica, Arial, sans-serif">
+<polyline fill="none" points="159,120 159,180 " stroke="#666666" stroke-width="1" marker-end="url(#pfeil-0)"/>
+<polyline fill="none" points="143.60,220 97.40,280 " stroke="#666666" stroke-width="1" marker-end="url(#pfeil-0)"/>
+<polyline fill="none" points="174.40,220 220.60,280 " stroke="#666666" stroke-width="1" marker-end="url(#pfeil-0)"/>
+<polyline fill="none" points="82,320 82,380 " stroke="#666666" stroke-width="1" marker-end="url(#pfeil-0)"/>
+<polyline fill="none" points="82,420 82,480 " stroke="#666666" stroke-width="1" marker-end="url(#pfeil-0)"/>
+<g data-cell-id="titel" data-name="Order process"><rect x="20" y="20" width="278" height="40" fill="none" stroke="none"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="bold" fill="#000000"><tspan x="159" y="40">Order process</tspan></text>
+</g>
+<g data-cell-id="n-1" data-name="Order"><rect x="104" y="80" width="110" height="40" rx="6" ry="6" fill="#FFFFFF" stroke="#666666"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="12" fill="#000000"><tspan x="159" y="100">Order</tspan></text>
+</g>
+<g data-cell-id="n-2" data-name="Payment service"><ellipse cx="159" cy="200" rx="69" ry="20" fill="#FFFFFF" stroke="#666666"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="12" fill="#000000"><tspan x="159" y="200">Payment service</tspan></text>
+</g>
+<g data-cell-id="n-3" data-name="Pack the bike"><rect x="20" y="280" width="124" height="40" fill="#FFFFFF" stroke="#666666"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="12" fill="#000000"><tspan x="82" y="300">Pack the bike</tspan></text>
+</g>
+<g data-cell-id="n-4" data-name="Send reminder"><rect x="174" y="280" width="124" height="40" fill="#FFFFFF" stroke="#666666"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="12" fill="#000000"><tspan x="236" y="300">Send reminder</tspan></text>
+</g>
+<g data-cell-id="n-5" data-name="Ship"><rect x="27" y="380" width="110" height="40" fill="#FFFFFF" stroke="#666666"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="12" fill="#000000"><tspan x="82" y="400">Ship</tspan></text>
+</g>
+<g data-cell-id="n-6" data-name="Invoice"><rect x="27" y="480" width="110" height="40" fill="#FFFFFF" stroke="#666666"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="12" fill="#000000"><tspan x="82" y="500">Invoice</tspan></text>
+</g>
+<rect x="143.90" y="141.40" width="30.20" height="17.20" fill="#FFFFFF"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="11" fill="#000000"><tspan x="159" y="150">asks</tspan></text>
+<rect x="105.40" y="241.40" width="30.20" height="17.20" fill="#FFFFFF"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="11" fill="#000000"><tspan x="120.50" y="250">paid</tspan></text>
+<rect x="170.30" y="241.40" width="54.40" height="17.20" fill="#FFFFFF"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="11" fill="#000000"><tspan x="197.50" y="250">not paid</tspan></text>
+</g>
+</svg>

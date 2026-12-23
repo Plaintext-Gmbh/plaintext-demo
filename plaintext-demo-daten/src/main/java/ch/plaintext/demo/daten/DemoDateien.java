@@ -13,11 +13,11 @@ import java.time.OffsetDateTime;
 import java.util.List;
 
 /**
- * Sample files for Tools › Files and the sample diagram (Karte 3032). Runs at every start and only adds what is
+ * Sample files for Tools › Files and the sample diagrams (Karte 3032). Runs at every start and only adds what is
  * missing; after the nightly reset everything is back. Writes past {@link DemoSchranke}, which keeps the files
  * read-only for visitors.
  *
- * <p>Karte 3130: the two drawio rows are written with SQL, not with drawio's classes. A dependency on the module, provided
+ * <p>Karte 3130: the drawio rows are written with SQL, not with drawio's classes. A dependency on the module, provided
  * included, ends up as {@code braucht=} on one exact version in the index, and every drawio patch would need a demo release.
  */
 @Component
@@ -29,9 +29,20 @@ public class DemoDateien {
     static final String DATEIEN_VON = "root";
     static final List<String> DATEIEN = List.of("Welcome.md", "Examples/Meeting notes.md", "Examples/Products.csv",
             "Examples/plaintext-root overview.png");
-    static final String DIAGRAMM = "plaintext-root overview";
+    /** Project of the made-up samples on the page «Projekt im Raum» (Karte 3108). */
+    static final String PROJEKT = "Bike shop";
+    /** The storeys are the values of drawio's enum Stockwerk; drawio's classes stay out of here (Karte 3130). */
+    static final List<Beispiel> DIAGRAMME = List.of(
+            new Beispiel("plaintext-root overview", "Sample diagram: how an application on plaintext-root is built.", null, null),
+            new Beispiel("Bike shop overview", "Sample: the shop and everybody around it.", PROJEKT, "kontext"),
+            new Beispiel("Online shop", "Sample: the parts of the online shop.", PROJEKT, "baustein"),
+            new Beispiel("Workshop", "Sample: the parts of the workshop.", PROJEKT, "baustein"),
+            new Beispiel("Order process", "Sample: an order from receipt to shipping.", PROJEKT, "detail"));
     static final String ORDNER = "drawio";
     private static final String QUELLE = "/demo-dateien/";
+
+    record Beispiel(String name, String beschreibung, String projekt, String stockwerk) {
+    }
 
     private final DemoAblagenRegister register;
     private final JdbcTemplate jdbc;
@@ -54,7 +65,10 @@ public class DemoDateien {
                 }
             }
             for (String mandat : List.of(DemoDatenLoader.MANDAT_DEFAULT, DemoDatenLoader.MANDAT_EXTRA)) {
-                neu += diagramm(ablage, mandat);
+                einstellung(ablage, mandat);
+                for (Beispiel b : DIAGRAMME) {
+                    neu += diagramm(ablage, mandat, b);
+                }
             }
             log.info("plaintext-demo: {} sample file(s) and diagram(s) written", neu);
         } catch (IOException | RuntimeException e) {
@@ -62,24 +76,28 @@ public class DemoDateien {
         }
     }
 
-    private int diagramm(DateiAblage ablage, String mandat) throws IOException {
+    private void einstellung(DateiAblage ablage, String mandat) {
         LocalDateTime jetzt = LocalDateTime.now();
         if (fehlt("SELECT COUNT(*) FROM drawio_einstellung WHERE mandat = ? AND deleted = FALSE", mandat)) {
             jdbc.update("INSERT INTO drawio_einstellung (mandat, deleted, created_date, last_modified_date, ablage_name, ordner) "
                     + "VALUES (?, FALSE, ?, ?, ?, ?)", mandat, jetzt, jetzt, ablage.name(), ORDNER);
         }
-        String pfad = ORDNER + "/" + mandat + "/" + DIAGRAMM;
+    }
+
+    private int diagramm(DateiAblage ablage, String mandat, Beispiel b) throws IOException {
+        String pfad = ORDNER + "/" + mandat + "/" + b.name();
         if (!fehlt("SELECT COUNT(*) FROM drawio_diagramm WHERE pfad = ? AND mandat = ? AND deleted = FALSE", pfad + ".drawio", mandat)) {
             return 0;
         }
-        byte[] xml = lies("drawio/" + DIAGRAMM + ".drawio");
+        byte[] xml = lies("drawio/" + b.name() + ".drawio");
+        LocalDateTime jetzt = LocalDateTime.now();
         ablage.schreibe(pfad + ".drawio", xml, "application/vnd.jgraph.mxfile");
-        ablage.schreibe(pfad + ".svg", lies("drawio/" + DIAGRAMM + ".svg"), "image/svg+xml");
+        ablage.schreibe(pfad + ".svg", lies("drawio/" + b.name() + ".svg"), "image/svg+xml");
         jdbc.update("INSERT INTO drawio_diagramm (mandat, deleted, created_date, last_modified_date, name, beschreibung, ablage_name, "
-                        + "pfad, bild_pfad, bild_format, groesse, inhalt_geaendert, fassung, quelle) "
-                        + "VALUES (?, FALSE, ?, ?, ?, ?, ?, ?, ?, 'svg', ?, ?, 1, 'DEMO')",
-                mandat, jetzt, jetzt, DIAGRAMM, "Sample diagram: how an application on plaintext-root is built.", ablage.name(),
-                pfad + ".drawio", pfad + ".svg", (long) xml.length, OffsetDateTime.now());
+                        + "pfad, bild_pfad, bild_format, groesse, inhalt_geaendert, fassung, quelle, projekt, stockwerk) "
+                        + "VALUES (?, FALSE, ?, ?, ?, ?, ?, ?, ?, 'svg', ?, ?, 1, 'DEMO', ?, ?)",
+                mandat, jetzt, jetzt, b.name(), b.beschreibung(), ablage.name(),
+                pfad + ".drawio", pfad + ".svg", (long) xml.length, OffsetDateTime.now(), b.projekt(), b.stockwerk());
         return 1;
     }
 

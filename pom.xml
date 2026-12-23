@@ -25,7 +25,7 @@
         <plaintext-modul-notizen.version>1.4.3</plaintext-modul-notizen.version>
         <plaintext-modul-demo.version>1.0.2</plaintext-modul-demo.version>
         <!-- Karte 3130: only for the tests, the instance chooses its drawio version itself -->
-        <plaintext-modul-drawio.version>3.3.10</plaintext-modul-drawio.version>
+        <plaintext-modul-drawio.version>3.4.1</plaintext-modul-drawio.version>
     </properties>
 
     <modules>

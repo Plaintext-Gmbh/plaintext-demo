@@ -2,6 +2,7 @@
 
 | Datum | Karte | Anforderung | Analyse | Stand |
 |-------|-------|-------------|---------|-------|
+| 24.12.2026 | 3108 | «Projekt im Raum» zeigt in der Demo sofort ein Beispiel | `DemoDateien` schreibt vier Diagramme auf drei Stockwerken, die Seite steht in `demo.erlaubte-seiten` der Instanz | umgesetzt mit 1.6.23 |
 | 23.12.2026 | 3056 | Schutz der Demo auch für eine zweite öffentliche Instanz nutzbar machen | Nur verschoben, gleiche Pakete und Regeln | umgesetzt mit 1.6.0 |
 | 22.12.2026 | 3032 | Präsentationen und Anforderungen aus der Demo entfernen | Kein anderes Modul der Demo hängt daran | live |
 | 22.12.2026 | 3032 | Werkzeuge › Dateien lauffähig, mit Beispieldateien | root bekommt die Rolle `files`, Dateien sind für Besucher nur lesbar | live |
