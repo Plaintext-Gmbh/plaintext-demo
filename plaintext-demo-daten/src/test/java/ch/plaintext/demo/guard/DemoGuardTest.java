@@ -36,6 +36,12 @@ class DemoGuardTest {
         public String getUsername() { return username; }
     }
 
+    static class ApiToken {
+        final String name;
+        ApiToken(String name) { this.name = name; }
+        public String getTokenName() { return name; }
+    }
+
     private final DemoWriteGuard guard = new DemoWriteGuard();
 
     @BeforeEach
@@ -54,6 +60,14 @@ class DemoGuardTest {
         assertThrows(DemoWriteGuard.DemoReadOnlyException.class, () -> guard.onPreInsert(insert(new OidcConfig())));
         assertThrows(DemoWriteGuard.DemoReadOnlyException.class,
                 () -> guard.onPreUpdate(update(new OidcConfig(), new String[]{"issuerUrl"}, new Object[]{"a"}, new Object[]{"b"})));
+    }
+
+    @Test
+    void onlyAppTokensCanBeCreatedFromTheWeb() {
+        assertDoesNotThrow(() -> guard.onPreInsert(insert(new ApiToken("ui:eintragen"))));
+        for (String name : new String[]{"mcp", "x ui:", null}) {
+            assertThrows(DemoWriteGuard.DemoReadOnlyException.class, () -> guard.onPreInsert(insert(new ApiToken(name))));
+        }
     }
 
     @Test

@@ -13,8 +13,10 @@ import java.util.regex.Pattern;
  *
  * <p>The rules only cover what a fresh database needs:
  * <ul>
- *   <li>{@code DO $$ … $$;} blocks repair existing PostgreSQL databases. Their ALTER statements are
- *       kept, guarded by {@code IF EXISTS}, and translated where H2 differs; the procedural rest goes.</li>
+ *   <li>{@code DO $$ … $$;} blocks repair existing PostgreSQL databases. Their CREATE TABLE and ALTER statements are
+ *       kept, guarded by {@code IF [NOT] EXISTS}, and translated where H2 differs; the procedural rest goes.</li>
+ *   <li>{@code pg_dump} spelling (Karte 3095, schuetu's baseline): {@code ALTER TABLE ONLY}, identity options,
+ *       {@code USING btree}, {@code ::regclass} and {@code ALTER SEQUENCE … OWNED BY}.</li>
  *   <li>Statements using PostgreSQL-only internals ({@code ctid}, {@code setval}, {@code split_part})
  *       only clean up old data and are dropped.</li>
  *   <li>{@code ON CONFLICT … DO NOTHING} is dropped: a fresh database has no conflicting rows.</li>
@@ -38,6 +40,10 @@ public final class H2MigrationRewriter {
     private static final Pattern PG_FUNCTION = Pattern.compile(
             "(?ism)^[ \\t]*CREATE\\s+(?:OR\\s+REPLACE\\s+)?FUNCTION\\b.*?\\$\\$.*?\\$\\$[^;]*;");
     private static final Pattern PG_TRIGGER = Pattern.compile("(?im)^[ \\t]*(?:CREATE|DROP)\\s+TRIGGER\\b[^;]*;");
+    private static final Pattern PG_DUMP_IDENTITY = Pattern.compile(
+            "(?is)(ALTER\\s+COLUMN\\s+\\w+\\s+)ADD\\s+GENERATED\\s+(BY\\s+DEFAULT|ALWAYS)\\s+AS\\s+IDENTITY\\s*\\([^)]*\\)");
+    private static final Pattern PG_SEQUENCE_OWNER = Pattern.compile("(?im)^[ \\t]*ALTER\\s+SEQUENCE\\s+\\S+\\s+OWNED\\s+BY\\b[^;]*;");
+    private static final Pattern CREATE_TABLE = Pattern.compile("(?i)^CREATE\\s+TABLE\\s+(?!IF\\s+NOT\\s+EXISTS)");
     private static final Pattern PRIMARY_KEY = Pattern.compile("(?i)\\bPRIMARY\\s+KEY\\b");
     private static final Pattern PG_ONLY =Pattern.compile("(?is)\\bctid\\b|\\bsetval\\s*\\(|\\bpg_get_serial_sequence\\s*\\(|\\bsplit_part\\s*\\(");
     private static final Pattern PARTIAL_INDEX = Pattern.compile("(?is)^CREATE\\s+(UNIQUE\\s+)?INDEX\\b(.*?)\\s+WHERE\\s+.*$");
@@ -51,6 +57,10 @@ public final class H2MigrationRewriter {
         s = PG_TRIGGER.matcher(s).replaceAll("-- H2: PostgreSQL trigger dropped");
         s = DO_BLOCK.matcher(s).replaceAll(m -> Matcher.quoteReplacement(doBlock(m.group(1))));
         s = ON_CONFLICT_DO_NOTHING.matcher(s).replaceAll("");
+        s = PG_DUMP_IDENTITY.matcher(s).replaceAll("$1SET GENERATED $2");
+        s = PG_SEQUENCE_OWNER.matcher(s).replaceAll("-- H2: sequence owner dropped");
+        s = s.replaceAll("(?i)\\bALTER\\s+TABLE\\s+ONLY\\s+", "ALTER TABLE ").replaceAll("(?i)\\s+USING\\s+btree\\b", "")
+                .replace("'::regclass", "'");
         s = PG_SHA256_HEX.matcher(s).replaceAll("LOWER(RAWTOHEX(HASH('SHA-256', $1)))");
         if (!PG_ONLY.matcher(s).find() && !PARTIAL_INDEX_ANYWHERE.matcher(s).find()) {
             return s;
@@ -73,7 +83,7 @@ public final class H2MigrationRewriter {
         return out.toString();
     }
 
-    /** The ALTER TABLE statements of a DO block (plain or via EXECUTE '…'), made idempotent for H2. */
+    /** The CREATE TABLE and ALTER TABLE statements of a DO block (plain or via EXECUTE '…'), made idempotent for H2. */
     private static String doBlock(String body) {
         List<String> statements = new ArrayList<>();
         Matcher execute = EXECUTE.matcher(body);
@@ -84,8 +94,15 @@ public final class H2MigrationRewriter {
         while (alter.find()) {
             statements.add(alter.group());
         }
-        StringBuilder out = new StringBuilder("-- H2: DO block reduced to its ALTER statements\n");
+        StringBuilder out = new StringBuilder("-- H2: DO block reduced to its CREATE TABLE and ALTER statements\n");
         for (String st : statements) {
+            if (CREATE_TABLE.matcher(st.strip()).lookingAt()) {
+                out.append(CREATE_TABLE.matcher(st.strip()).replaceFirst("CREATE TABLE IF NOT EXISTS ")).append(";\n");
+                continue;
+            }
+            if (st.contains("%I")) {
+                continue;   // format('… %I', name): the name only exists at run time
+            }
             // "add a primary key if there is none" cannot be expressed in H2; on a fresh database the
             // tables that need one got it in CREATE TABLE.
             if (ALTER_TABLE.matcher(st).lookingAt() && !PRIMARY_KEY.matcher(st).find()) {
