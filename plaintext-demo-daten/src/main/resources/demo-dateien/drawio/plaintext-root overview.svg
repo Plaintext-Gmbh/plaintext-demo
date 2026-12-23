@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="920" height="660" viewBox="0 0 920 660">
+<defs><marker id="pfeil-0" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect x="0" y="0" width="920" height="660" fill="#FFFFFF"/>
+<g font-family="Helvetica, Arial, sans-serif">
+<polyline fill="none" points="460,70 460,120 " stroke="#475569" stroke-width="1" marker-end="url(#pfeil-0)"/>
+<polyline fill="none" points="314.26,310 176.19,400 " stroke="#475569" stroke-width="1" marker-end="url(#pfeil-0)"/>
+<polyline fill="none" points="411.42,310 365.40,400 " stroke="#475569" stroke-width="1" marker-end="url(#pfeil-0)"/>
+<polyline fill="none" points="508.58,310 554.60,400 " stroke="#475569" stroke-width="1" marker-end="url(#pfeil-0)"/>
+<polyline fill="none" points="605.74,310 743.81,400 " stroke="#475569" stroke-width="1" marker-end="url(#pfeil-0)"/>
+<polyline fill="none" points="122.39,470 122.12,560 " stroke="#475569" stroke-width="1" marker-end="url(#pfeil-0)"/>
+<polyline fill="none" points="194.09,470 378.18,560 " stroke="#475569" stroke-width="1" marker-end="url(#pfeil-0)"/>
+<polyline fill="none" points="371.36,470 432.73,560 " stroke="#475569" stroke-width="1" marker-end="url(#pfeil-0)"/>
+<polyline fill="none" points="548.64,470 487.27,560 " stroke="#475569" stroke-width="1" marker-end="url(#pfeil-0)"/>
+<g data-cell-id="n2" data-name="Browser"><rect x="380" y="20" width="160" height="50" rx="7.50" ry="7.50" fill="#f1f5f9" stroke="#475569"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="14" fill="#0f172a"><tspan x="460" y="45">Browser</tspan></text>
+</g>
+<g data-cell-id="n3" data-name=""><rect x="20" y="120" width="880" height="190" rx="10" ry="10" fill="#e0f2fe" stroke="#0369a1"/>
+</g>
+<g data-cell-id="n4" data-name="plaintext-root (the frame)"><rect x="310" y="132" width="300" height="30" fill="none" stroke="none"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="16" font-weight="bold" fill="#0c4a6e"><tspan x="460" y="147">plaintext-root (the frame)</tspan></text>
+</g>
+<g data-cell-id="n5" data-name="Security login, roles"><rect x="45" y="185" width="185" height="90" rx="10" ry="10" fill="#ffffff" stroke="#0369a1"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="14" fill="#0c4a6e"><tspan x="137.50" y="221.60">Security</tspan><tspan x="137.50" y="238.40">login, roles</tspan></text>
+</g>
+<g data-cell-id="n6" data-name="Tenants separate data"><rect x="260" y="185" width="185" height="90" rx="10" ry="10" fill="#ffffff" stroke="#0369a1"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="14" fill="#0c4a6e"><tspan x="352.50" y="221.60">Tenants</tspan><tspan x="352.50" y="238.40">separate data</tspan></text>
+</g>
+<g data-cell-id="n7" data-name="Menu per role"><rect x="475" y="185" width="185" height="90" rx="10" ry="10" fill="#ffffff" stroke="#0369a1"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="14" fill="#0c4a6e"><tspan x="567.50" y="221.60">Menu</tspan><tspan x="567.50" y="238.40">per role</tspan></text>
+</g>
+<g data-cell-id="n8" data-name="Languages EN, DE, FR, IT"><rect x="690" y="185" width="185" height="90" rx="10" ry="10" fill="#ffffff" stroke="#0369a1"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="14" fill="#0c4a6e"><tspan x="782.50" y="221.60">Languages</tspan><tspan x="782.50" y="238.40">EN, DE, FR, IT</tspan></text>
+</g>
+<g data-cell-id="n9" data-name="Diagrams module"><rect x="20" y="400" width="205" height="70" rx="10" ry="10" fill="#dcfce7" stroke="#15803d"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="14" fill="#14532d"><tspan x="122.50" y="426.60">Diagrams</tspan><tspan x="122.50" y="443.40">module</tspan></text>
+</g>
+<g data-cell-id="n10" data-name="Notes module"><rect x="245" y="400" width="205" height="70" rx="10" ry="10" fill="#dcfce7" stroke="#15803d"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="14" fill="#14532d"><tspan x="347.50" y="426.60">Notes</tspan><tspan x="347.50" y="443.40">module</tspan></text>
+</g>
+<g data-cell-id="n11" data-name="Files module"><rect x="470" y="400" width="205" height="70" rx="10" ry="10" fill="#dcfce7" stroke="#15803d"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="14" fill="#14532d"><tspan x="572.50" y="426.60">Files</tspan><tspan x="572.50" y="443.40">module</tspan></text>
+</g>
+<g data-cell-id="n12" data-name="Your module next idea"><rect x="695" y="400" width="205" height="70" rx="10" ry="10" fill="#dcfce7" stroke="#15803d"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="14" fill="#14532d"><tspan x="797.50" y="426.60">Your module</tspan><tspan x="797.50" y="443.40">next idea</tspan></text>
+</g>
+<g data-cell-id="n13" data-name="Database"><rect x="32" y="560" width="180" height="80" fill="#fef9c3" stroke="#a16207"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="14" fill="#713f12"><tspan x="122" y="600">Database</tspan></text>
+</g>
+<g data-cell-id="n14" data-name="File store"><rect x="370" y="560" width="180" height="80" fill="#fef9c3" stroke="#a16207"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="14" fill="#713f12"><tspan x="460" y="600">File store</tspan></text>
+</g>
+<rect x="429.78" y="86.40" width="60.45" height="17.20" fill="#FFFFFF"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="11" fill="#475569"><tspan x="460" y="95">one login</tspan></text>
+</g>
+</svg>
