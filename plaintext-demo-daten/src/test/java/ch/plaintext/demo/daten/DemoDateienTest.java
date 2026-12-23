@@ -2,6 +2,7 @@ package ch.plaintext.demo.daten;
 
 import ch.plaintext.ablagen.DateiAblage;
 import ch.plaintext.demo.h2.H2MigrationRewriter;
+import ch.plaintext.drawio.entity.Stockwerk;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.springframework.core.io.Resource;
@@ -19,9 +20,13 @@ import java.util.Map;
 import java.util.regex.Pattern;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.tuple;
 
-/** Karte 3032: sample files and the sample diagram for both mandates, idempotent. */
+/** Karte 3032: sample files and the sample diagrams for both mandates, idempotent. */
 class DemoDateienTest {
+
+    private static final Map<String, String> TEXT_IM_BILD = Map.of("plaintext-root overview", "Your module",
+            "Bike shop overview", "Customer", "Online shop", "Cart", "Workshop", "Spare parts", "Order process", "Invoice");
 
     /** Karte 3130: against the tables of drawio's own migrations, because the rows are written with SQL. */
     @Test
@@ -47,13 +52,23 @@ class DemoDateienTest {
         assertThat(jdbc.queryForList("SELECT mandat FROM drawio_einstellung WHERE ablage_name = ? AND ordner = 'drawio' ORDER BY id",
                 String.class, DemoAblagenRegister.NOTIZEN)).containsExactly("default", "extra");
         List<Map<String, Object>> zeilen = jdbc.queryForList("SELECT * FROM drawio_diagramm ORDER BY id");
-        assertThat(zeilen).extracting(z -> z.get("mandat")).containsExactly("default", "extra");
+        assertThat(zeilen).hasSize(10);
+        for (String mandat : List.of("default", "extra")) {
+            assertThat(zeilen).filteredOn(z -> mandat.equals(z.get("mandat")))
+                    .extracting(z -> z.get("name"), z -> z.get("projekt"), z -> z.get("stockwerk"))
+                    .containsExactly(tuple("plaintext-root overview", null, null),
+                            tuple("Bike shop overview", "Bike shop", Stockwerk.KONTEXT.wert()),
+                            tuple("Online shop", "Bike shop", Stockwerk.BAUSTEIN.wert()),
+                            tuple("Workshop", "Bike shop", Stockwerk.BAUSTEIN.wert()),
+                            tuple("Order process", "Bike shop", Stockwerk.DETAIL.wert()));
+        }
         for (Map<String, Object> z : zeilen) {
             assertThat(z).containsEntry("ablage_name", DemoAblagenRegister.NOTIZEN).containsEntry("bild_format", "svg")
                     .containsEntry("typ", "allgemein").containsEntry("fassung", 1);
             assertThat((String) z.get("pfad")).startsWith("drawio/" + z.get("mandat") + "/").endsWith(".drawio");
             assertThat(a.lies((String) z.get("pfad"))).hasSize(((Long) z.get("groesse")).intValue());
-            assertThat(new String(a.lies((String) z.get("bild_pfad")), StandardCharsets.UTF_8)).contains("<svg", "Your module");
+            assertThat(new String(a.lies((String) z.get("bild_pfad")), StandardCharsets.UTF_8))
+                    .contains("<svg", TEXT_IM_BILD.get((String) z.get("name")));
         }
     }
 
