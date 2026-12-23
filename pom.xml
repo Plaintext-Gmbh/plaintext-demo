@@ -24,8 +24,8 @@
         <!-- Karte 2096: oeffentliches Modul «Notizen» (Plaintext-Gmbh/plaintext-modul-notizen, Reposilite) -->
         <plaintext-modul-notizen.version>1.4.3</plaintext-modul-notizen.version>
         <plaintext-modul-demo.version>1.0.1</plaintext-modul-demo.version>
-        <!-- Karte 3032: same version as plaintext-config/plaintext-demo/config/auswahl.yaml -->
-        <plaintext-modul-drawio.version>3.4.0</plaintext-modul-drawio.version>
+        <!-- Karte 3130: only for the tests, the instance chooses its drawio version itself -->
+        <plaintext-modul-drawio.version>3.3.6</plaintext-modul-drawio.version>
     </properties>
 
     <modules>

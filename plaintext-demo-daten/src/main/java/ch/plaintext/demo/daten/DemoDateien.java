@@ -1,26 +1,24 @@
 package ch.plaintext.demo.daten;
 
 import ch.plaintext.ablagen.DateiAblage;
-import ch.plaintext.drawio.entity.Diagramm;
-import ch.plaintext.drawio.entity.DrawioEinstellung;
-import ch.plaintext.drawio.entity.Stockwerk;
-import ch.plaintext.drawio.export.BildExport;
-import ch.plaintext.drawio.repository.DiagrammRepository;
-import ch.plaintext.drawio.repository.DrawioEinstellungRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
 import java.io.InputStream;
-import java.nio.charset.StandardCharsets;
-import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
 import java.util.List;
 
 /**
  * Sample files for Tools › Files and the sample diagram (Karte 3032). Runs at every start and only adds what is
  * missing; after the nightly reset everything is back. Writes past {@link DemoSchranke}, which keeps the files
  * read-only for visitors.
+ *
+ * <p>Karte 3130: the two drawio rows are written with SQL, not with drawio's classes. A dependency on the module, provided
+ * included, ends up as {@code braucht=} on one exact version in the index, and every drawio patch would need a demo release.
  */
 @Component
 public class DemoDateien {
@@ -46,13 +44,11 @@ public class DemoDateien {
     }
 
     private final DemoAblagenRegister register;
-    private final DrawioEinstellungRepository einstellungen;
-    private final DiagrammRepository diagramme;
+    private final JdbcTemplate jdbc;
 
-    public DemoDateien(DemoAblagenRegister register, DrawioEinstellungRepository einstellungen, DiagrammRepository diagramme) {
+    public DemoDateien(DemoAblagenRegister register, JdbcTemplate jdbc) {
         this.register = register;
-        this.einstellungen = einstellungen;
-        this.diagramme = diagramme;
+        this.jdbc = jdbc;
     }
 
     /** A demo without samples is better than one that does not start: failures only show up in the log. */
@@ -79,41 +75,29 @@ public class DemoDateien {
         }
     }
 
-    private void einstellung(DateiAblage ablage, String mandat) {
-        if (einstellungen.findFirstByMandatAndDeletedFalseOrderByIdAsc(mandat).isEmpty()) {
-            DrawioEinstellung e = new DrawioEinstellung();
-            e.setMandat(mandat);
-            e.setAblageName(ablage.name());
-            e.setOrdner(ORDNER);
-            einstellungen.save(e);
+    private int diagramm(DateiAblage ablage, String mandat) throws IOException {
+        LocalDateTime jetzt = LocalDateTime.now();
+        if (fehlt("SELECT COUNT(*) FROM drawio_einstellung WHERE mandat = ? AND deleted = FALSE", mandat)) {
+            jdbc.update("INSERT INTO drawio_einstellung (mandat, deleted, created_date, last_modified_date, ablage_name, ordner) "
+                    + "VALUES (?, FALSE, ?, ?, ?, ?)", mandat, jetzt, jetzt, ablage.name(), ORDNER);
         }
-    }
-
-    private int diagramm(DateiAblage ablage, String mandat, Beispiel b) throws IOException {
-        String pfad = ORDNER + "/" + mandat + "/" + b.name();
-        if (diagramme.findByPfadAndMandatAndDeletedFalse(pfad + ".drawio", mandat).isPresent()) {
+        String pfad = ORDNER + "/" + mandat + "/" + DIAGRAMM;
+        if (!fehlt("SELECT COUNT(*) FROM drawio_diagramm WHERE pfad = ? AND mandat = ? AND deleted = FALSE", pfad + ".drawio", mandat)) {
             return 0;
         }
         byte[] xml = lies("drawio/" + b.name() + ".drawio");
         ablage.schreibe(pfad + ".drawio", xml, "application/vnd.jgraph.mxfile");
-        ablage.schreibe(pfad + ".svg", BildExport.exportiere(new String(xml, StandardCharsets.UTF_8), BildExport.Format.SVG),
-                "image/svg+xml");
-        Diagramm d = new Diagramm();
-        d.setMandat(mandat);
-        d.setName(b.name());
-        d.setBeschreibung(b.beschreibung());
-        d.setProjekt(b.projekt());
-        d.setStockwerk(b.stockwerk() == null ? null : b.stockwerk().wert());
-        d.setAblageName(ablage.name());
-        d.setPfad(pfad + ".drawio");
-        d.setBildPfad(pfad + ".svg");
-        d.setBildFormat("svg");
-        d.setGroesse((long) xml.length);
-        d.setInhaltGeaendert(Instant.now());
-        d.setFassung(1);
-        d.setQuelle("DEMO");
-        diagramme.save(d);
+        ablage.schreibe(pfad + ".svg", lies("drawio/" + DIAGRAMM + ".svg"), "image/svg+xml");
+        jdbc.update("INSERT INTO drawio_diagramm (mandat, deleted, created_date, last_modified_date, name, beschreibung, ablage_name, "
+                        + "pfad, bild_pfad, bild_format, groesse, inhalt_geaendert, fassung, quelle) "
+                        + "VALUES (?, FALSE, ?, ?, ?, ?, ?, ?, ?, 'svg', ?, ?, 1, 'DEMO')",
+                mandat, jetzt, jetzt, DIAGRAMM, "Sample diagram: how an application on plaintext-root is built.", ablage.name(),
+                pfad + ".drawio", pfad + ".svg", (long) xml.length, OffsetDateTime.now());
         return 1;
+    }
+
+    private boolean fehlt(String zaehlung, Object... werte) {
+        return jdbc.queryForObject(zaehlung, Integer.class, werte) == 0;
     }
 
     static byte[] lies(String name) throws IOException {
