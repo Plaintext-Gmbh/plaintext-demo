@@ -36,7 +36,8 @@ public class DemoExceptionHandlerFactory extends ExceptionHandlerFactory {
                     FacesContext ctx = FacesContext.getCurrentInstance();
                     ctx.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_WARN, t(ctx, "Öffentliche Demo"),
                             t(ctx, DemoWriteGuard.DemoReadOnlyException.KEY) + ": " + refusal.getDetail() + ". "
-                                    + t(ctx, DemoWriteGuard.DemoReadOnlyException.HINT)));
+                                    + t(ctx, DemoWriteGuard.selfHostable
+                                            ? DemoWriteGuard.DemoReadOnlyException.HINT : DemoWriteGuard.DemoReadOnlyException.HINT_RESET)));
                     events.remove();
                 }
             }

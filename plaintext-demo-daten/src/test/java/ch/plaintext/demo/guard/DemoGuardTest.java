@@ -13,6 +13,8 @@ import org.springframework.mock.web.MockHttpServletResponse;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -139,6 +141,38 @@ class DemoGuardTest {
         MockFilterChain chainOpen = new MockFilterChain();
         new DemoBlockedViewsFilter(x -> x, () -> "en").doFilter(new MockHttpServletRequest("GET", "/demo-table.html"), new MockHttpServletResponse(), chainOpen);
         assertNotNull(chainOpen.getRequest());
+    }
+
+    /** Karte 3056: demo.erlaubte-seiten turns the list around. */
+    @Test
+    void withAListOfAllowedPagesEveryOtherPageIsOff() {
+        DemoBlockedViewsFilter.allowed = java.util.Set.of("index", "login", "sessions");
+        try {
+            for (String open : new String[]{"/", "/index.html", "/login.html", "/nosec/version", "/logout", "/api/preferences/save",
+                    "/jakarta.faces.resource/theme.css.xhtml", "/jakarta.faces.resource/jquery/jquery.js.html"}) {
+                assertFalse(DemoBlockedViewsFilter.isBlocked(open), open);
+            }
+            for (String off : new String[]{"/brandnew.html", "/brandnew.jsf", "/faces/brandnew.xhtml", "/faces/brandnew", "/brandnew.xhtml;x=1", "/a/brandnew.htm",
+                    "/sessions.html"}) {
+                assertTrue(DemoBlockedViewsFilter.isBlocked(off), off);
+            }
+        } finally {
+            DemoBlockedViewsFilter.allowed = java.util.Set.of();
+        }
+    }
+
+    /** Karte 3056: a demo that nobody can start themselves must not tell visitors to do so. */
+    @Test
+    void withoutSelfHostingTheNoticeHasNoHintToStartItLocally() throws Exception {
+        MockHttpServletResponse res = new MockHttpServletResponse();
+        DemoWriteGuard.selfHostable = false;
+        try {
+            new DemoBlockedViewsFilter(x -> x, () -> "de").doFilter(new MockHttpServletRequest("GET", "/sessions.html"), res, new MockFilterChain());
+        } finally {
+            DemoWriteGuard.selfHostable = true;
+        }
+        assertEquals(403, res.getStatus());
+        assertFalse(res.getContentAsString().contains("plaintext-demo"), res.getContentAsString());
     }
 
     @Test

@@ -14,6 +14,12 @@
 
     <dependencies>
         <dependency>
+            <!-- Karte 3056: write guard, blocked pages, H2 -->
+            <groupId>ch.plaintext</groupId>
+            <artifactId>plaintext-z-demo-schutz</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
             <groupId>ch.plaintext</groupId>
             <artifactId>plaintext-z-demo-oauth-mock</artifactId>
             <version>${project.version}</version>
@@ -40,13 +46,6 @@
             <groupId>ch.plaintext</groupId>
             <artifactId>plaintext-root-webapp</artifactId>
             <scope>provided</scope>
-        </dependency>
-        <dependency>
-            <!-- Karte 2828: die Demo bleibt auf H2 (Daniel 08.12. 19:51, Option 2). Der Treiber kommt als
-                 Bibliothek des Moduls in die Laufzeit (Lader, bibliotheken= in module.yaml); die Huelle
-                 selbst hat keinen H2-Treiber. -->
-            <groupId>com.h2database</groupId>
-            <artifactId>h2</artifactId>
         </dependency>
         <dependency>
             <groupId>org.projectlombok</groupId>

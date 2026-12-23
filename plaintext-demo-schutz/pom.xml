@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>ch.plaintext</groupId>
+        <artifactId>plaintext-demo-parent</artifactId>
+        <version>0.1.0-SNAPSHOT</version>
+    </parent>
+    <artifactId>plaintext-z-demo-schutz</artifactId>
+    <name>plaintext-demo-schutz</name>
+    <description>Locks for a public demo (write guard, blocked pages) and H2 as its database, without any sample data</description>
+
+    <!-- Karte 3056: split off plaintext-z-demo-daten, so that other public demos can use it without the sample data.
+         Its tests stay in plaintext-demo-daten: there every migration is on the classpath. -->
+    <dependencies>
+        <dependency>
+            <groupId>ch.plaintext</groupId>
+            <artifactId>plaintext-root-webapp</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <!-- Karte 2828: die Demo bleibt auf H2 (Daniel 08.12. 19:51, Option 2). Der Treiber kommt als
+                 Bibliothek des Moduls in die Laufzeit (Lader, bibliotheken= in module.yaml); die Huelle
+                 selbst hat keinen H2-Treiber. -->
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+        </dependency>
+    </dependencies>
+</project>

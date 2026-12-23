@@ -2,6 +2,7 @@
 
 | Datum | Version | Karte | Was und warum |
 |-------|---------|-------|---------------|
+| 23.12.2026 | 1.6.0 | 3056 | Neues Modul `plaintext-z-demo-schutz`: Schreibschutz, ausgeschaltete Seiten und H2 aus `plaintext-z-demo-daten` herausgelöst, damit eine zweite öffentliche Demo sie ohne die Beispieldaten nutzen kann. `plaintext-z-demo-daten` zieht das Modul mit. Schalter `demo.selbst-startbar` (Vorgabe true) für den Hinweis «selber starten», `demo.erlaubte-seiten` (Vorgabe leer) für eine Liste erlaubter Seiten. Die freie Links-Seite von `plaintext-z-links` ist nur lesbar |
 | 23.12.2026 | 1.5.5 | 3056 | Seiten zum Einrichten und Betreiben der Instanz sind in der Demo ausgeschaltet (Module, Konten, Rollen, Mandate, Einstellungen, Übersetzungen, Mailvorlagen, Aufgaben, Betriebsdaten) |
 | 23.12.2026 | 1.5.4 | 3056 | Regeln für Seiten ohne Nutzen in der Demo ergänzt: Menü je Mandant, Mandantenlöschung und Diagnose |
 | 22.12.2026 | 1.5.3 | 3032 | Nur Versionen: root 3.180.0, Jackson 3.3.1, Spring Security 7.2.1 |
