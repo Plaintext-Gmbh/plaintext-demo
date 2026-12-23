@@ -105,6 +105,19 @@ class DemoGuardTest {
         assertTrue(DemoBlockedViewsFilter.isBlocked("/nosec/files/%75pload/token/a.txt"));
         assertTrue(DemoBlockedViewsFilter.isBlocked("/mcp"));
         assertTrue(DemoBlockedViewsFilter.isBlocked("/%6Dcp"));
+        assertTrue(DemoBlockedViewsFilter.isBlocked("/mandatemenu.html"));
+        assertTrue(DemoBlockedViewsFilter.isBlocked("/loeschung.html"));
+        assertTrue(DemoBlockedViewsFilter.isBlocked("/debug/menu-scan"));
+        for (String page : DemoBlockedViewsFilter.BLOCKED) {
+            for (String address : new String[]{"/%s", "/%s.html", "/%s.xhtml", "/%s.htm", "/%s.jsf", "/%s.faces", "/faces/%s.xhtml",
+                    "/%s.HTML", "/%s.html;x=1", "/faces;x/%s.xhtml", "//%s.html", "/%s.html/", "/%s%%2Ehtml"}) {
+                assertTrue(DemoBlockedViewsFilter.isBlocked(address.formatted(page)), address.formatted(page));
+            }
+            assertTrue(DemoBlockedViewsFilter.isBlocked("/" + page.toUpperCase(java.util.Locale.ROOT) + ".html"), page);
+        }
+        for (String open : new String[]{"/", "/index.html", "/files.jsf", "/faces/files.xhtml", "/files.html;x=1", "/debugging.html"}) {
+            assertFalse(DemoBlockedViewsFilter.isBlocked(open), open);
+        }
         assertFalse(DemoBlockedViewsFilter.isBlocked("/files.html"));
         assertFalse(DemoBlockedViewsFilter.isBlocked("/demo-table.html"));
         assertFalse(DemoBlockedViewsFilter.isBlocked(null));
