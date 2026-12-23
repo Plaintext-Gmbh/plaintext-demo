@@ -35,10 +35,18 @@ public class DemoBlockedViewsFilter implements Filter {
             "sessions", "sessioninsights",                     // other visitors' IPs and browsers
             "freigabe-links",                                  // public links to content
             "files-links",                                     // upload links, stored by JDBC past DemoWriteGuard (Karte 3032)
-            "modulauswahl",                                    // runtime module selection
+            "module", "modulauswahl",                          // runtime modules
             "adminentities", "rootentities",                   // generic editor for every entity
-            "mandatemenu", "loeschung",                        // menu of a tenant, end of a tenant
-            "debug");
+            "mandate", "mandatemenu", "mandatemenudetail", "loeschung",   // tenants, their menu, their end
+            "useradmin", "rollenzuteilung", "einladen",        // accounts, roles, invitations by mail
+            "settings", "setup", "startseite-setup", "oidcconfig", "mailtemplates", "i18n-translations",   // set up the instance
+            "drawioeinstellungen", "watch-einstellungen",      // set up a module
+            "cron", "deeplinks",                               // start jobs, create links
+            "flyway", "performance", "menudiagnose", "debug"); // operating data
+
+    /** Anonymous upload by link, MCP tools (a browser session with its CSRF token may call them), diagnostics, import, page parts. */
+    private static final java.util.regex.Pattern BLOCKED_PATH =
+            java.util.regex.Pattern.compile("/nosec/files/upload/|^/mcp(/|$)|^/debug/|^/api/i18n/|/includes/");
 
     @Override
     public void doFilter(ServletRequest req, ServletResponse res, FilterChain chain) throws IOException, ServletException {
@@ -69,11 +77,7 @@ public class DemoBlockedViewsFilter implements Filter {
         // getRequestURI() is raw: compare the page itself, without path parameters, encoding, repeated slashes, case or ending.
         String path = org.springframework.web.util.UriUtils.decode(uri.replaceAll(";[^/]*", ""), java.nio.charset.StandardCharsets.UTF_8)
                 .replaceAll("/+", "/").replaceFirst("(?<=.)/$", "").toLowerCase(java.util.Locale.ROOT);
-        // Anonymous upload by link; MCP tools, which a normal browser session with its CSRF token may call; diagnostics.
-        if (path.contains("/nosec/files/upload/") || path.equals("/mcp") || path.startsWith("/mcp/") || path.startsWith("/debug/")) {
-            return true;
-        }
         String page = path.substring(path.lastIndexOf('/') + 1).replaceFirst("\\..*$", "");
-        return BLOCKED.contains(page);
+        return BLOCKED_PATH.matcher(path).find() || BLOCKED.contains(page);
     }
 }
