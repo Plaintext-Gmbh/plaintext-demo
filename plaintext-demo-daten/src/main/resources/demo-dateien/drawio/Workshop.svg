@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="500" height="340" viewBox="0 0 500 340">
+<defs><marker id="pfeil-0" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#666666"/></marker></defs>
+<rect x="0" y="0" width="500" height="340" fill="#FFFFFF"/>
+<g font-family="Helvetica, Arial, sans-serif">
+<polyline fill="none" points="355,120 355,180 " stroke="#666666" stroke-width="1" marker-end="url(#pfeil-0)"/>
+<polyline fill="none" points="341,220 299,280 " stroke="#666666" stroke-width="1" marker-end="url(#pfeil-0)"/>
+<polyline fill="none" points="369,220 411,280 " stroke="#666666" stroke-width="1" marker-end="url(#pfeil-0)"/>
+<g data-cell-id="titel" data-name="Workshop"><rect x="230" y="20" width="250" height="40" fill="none" stroke="none"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="bold" fill="#000000"><tspan x="355" y="40">Workshop</tspan></text>
+</g>
+<g data-cell-id="legende" data-name="Legend"><rect x="20" y="80" width="150" height="26" fill="none" stroke="none"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="bold" fill="#000000"><tspan x="95" y="93">Legend</tspan></text>
+</g>
+<g data-cell-id="legende-0" data-name="Workshop"><rect x="20" y="110" width="150" height="26" rx="3.90" ry="3.90" fill="#DAE8FC" stroke="#6C8EBF"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="12" fill="#000000"><tspan x="95" y="123">Workshop</tspan></text>
+</g>
+<g data-cell-id="n-t" data-name="Appointment"><rect x="300" y="80" width="110" height="40" fill="#DAE8FC" stroke="#6C8EBF"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="12" fill="#000000"><tspan x="355" y="100">Appointment</tspan></text>
+</g>
+<g data-cell-id="n-r" data-name="Repair"><rect x="300" y="180" width="110" height="40" fill="#DAE8FC" stroke="#6C8EBF"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="12" fill="#000000"><tspan x="355" y="200">Repair</tspan></text>
+</g>
+<g data-cell-id="n-e" data-name="Spare parts"><rect x="230" y="280" width="110" height="40" fill="#DAE8FC" stroke="#6C8EBF"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="12" fill="#000000"><tspan x="285" y="300">Spare parts</tspan></text>
+</g>
+<g data-cell-id="n-f" data-name="Invoice"><rect x="370" y="280" width="110" height="40" fill="#DAE8FC" stroke="#6C8EBF"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="12" fill="#000000"><tspan x="425" y="300">Invoice</tspan></text>
+</g>
+<rect x="315.70" y="141.40" width="78.60" height="17.20" fill="#FFFFFF"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="11" fill="#000000"><tspan x="355" y="150">bike arrives</tspan></text>
+<rect x="283.73" y="241.40" width="72.55" height="17.20" fill="#FFFFFF"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="11" fill="#000000"><tspan x="320" y="250">takes parts</tspan></text>
+<rect x="371.88" y="241.40" width="36.25" height="17.20" fill="#FFFFFF"/>
+<text text-anchor="middle" dominant-baseline="central" font-size="11" fill="#000000"><tspan x="390" y="250">hours</tspan></text>
+</g>
+</svg>

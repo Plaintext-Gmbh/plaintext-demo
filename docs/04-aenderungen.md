@@ -2,7 +2,8 @@
 
 | Datum | Version | Karte | Was und warum |
 |-------|---------|-------|---------------|
-| 23.12.2026 | nächstes Release der Linie | 3130 | `plaintext-z-demo-daten` ist nicht mehr an eine drawio-Fassung gebunden: `DemoDateien` schreibt Einstellung und Beispiel per SQL, drawio steht nur noch im Scope `test`. Die Instanz wechselt drawio ohne neues Demo-Release. Das Bild des Beispiels liegt fertig im Jar |
+| 24.12.2026 | 1.6.23 | 3108 | Vier Beispiel-Diagramme des erfundenen Projekts «Bike shop» für «Projekt im Raum», in beiden Mandaten, je mit fertigem Bild im Jar. Braucht drawio mit den Spalten `projekt` und `stockwerk` (3.3.8 hat sie), sinnvoll ab 3.4.0. Linie ab 1.6.2, ohne Karte 3095 |
+| 23.12.2026 | 1.6.22 | 3130 | `plaintext-z-demo-daten` ist nicht mehr an eine drawio-Fassung gebunden: `DemoDateien` schreibt Einstellung und Beispiel per SQL, drawio steht nur noch im Scope `test`. Die Instanz wechselt drawio ohne neues Demo-Release. Das Bild des Beispiels liegt fertig im Jar |
 | 23.12.2026 | 1.6.21 | 3124 | drawio 3.3.10 (mit files 1.7.1). In der Instanz nur zusammen mit dieser Version wechseln. Linie ab 1.6.2 wie 1.6.20 |
 | 23.12.2026 | 1.6.20 | 3072, 3103 | drawio 3.3.9 (mit files 1.7.0: jeder Ordner der Ablage gehört genau einem Login) und plaintext-modul-demo 1.0.2. In der Instanz nur zusammen mit dieser Version wechseln. Eigene Linie ab 1.6.2 für demo.plaintext.ch: **1.6.3 (Karte 3095, Tokens `ui:…`) ist hier nicht enthalten.** Das nächste Release ab `main` ist 1.7.0 oder höher |
 | 23.12.2026 | 1.6.2 | 3045 | drawio 3.3.6 (mit files 1.6.2) und notizen 1.4.3: Seiten auf der UI-Grundlage. In der Instanz nur zusammen mit dieser Version wechseln |
