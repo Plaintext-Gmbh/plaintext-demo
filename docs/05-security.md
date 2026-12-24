@@ -1,6 +1,6 @@
 # Sicherheit
 
-- **Konten:** root, admin, user, extra sind öffentlich, auch ihre Passwörter. Jeder Besucher kann als root arbeiten.
+- **Konten:** root, admin, user, extra sind öffentlich, auch ihre Passwörter. Jeder Besucher kann als root arbeiten. Mit `demo.alle-konten=true` sind alle Konten der Instanz so geschützt, nicht nur diese vier.
 - **Schreibschutz:** `DemoWriteGuard` lehnt Änderungen an Einstellungen, Tokens, Freigabe-Links, Anmeldung und den
   Demo-Konten ab. `DemoBlockedViewsFilter` sperrt die Seiten dazu. Upload-Links von files ab 1.6 schreiben per JDBC am
   `DemoWriteGuard` vorbei, darum sperrt der Filter ihre Seite `files-links` und das Hochladen ohne Anmeldung.

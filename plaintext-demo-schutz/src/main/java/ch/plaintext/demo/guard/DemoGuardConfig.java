@@ -27,9 +27,11 @@ public class DemoGuardConfig {
 
     public DemoGuardConfig(@Value("${demo.guard:true}") boolean enabled,
                            @Value("${demo.selbst-startbar:true}") boolean selfHostable,
+                           @Value("${demo.alle-konten:false}") boolean allAccounts,
                            @Value("${demo.erlaubte-seiten:}") java.util.Set<String> allowedPages, Environment env) {
         DemoBlockedViewsFilter.allowed = java.util.Set.copyOf(allowedPages);
         DemoWriteGuard.selfHostable = selfHostable;
+        DemoWriteGuard.allAccounts = allAccounts;
         DemoWriteGuard.enabled = enabled(enabled, env);
     }
 

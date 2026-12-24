@@ -189,6 +189,21 @@ class DemoGuardTest {
         assertFalse(res.getContentAsString().contains("plaintext-demo"), res.getContentAsString());
     }
 
+    /** Karte 3163: a demo with one account per fictitious person protects all of them. */
+    @Test
+    void allAccountsCanBeProtected() {
+        PreUpdateEvent change = update(new MyUserEntity("andrea"), new String[]{"username", "password"}, new Object[]{"andrea", "a"}, new Object[]{"andrea", "b"});
+        PreUpdateEvent startpage = update(new MyUserEntity("andrea"), new String[]{"username", "startpage"}, new Object[]{"andrea", "a"}, new Object[]{"andrea", "b"});
+        assertDoesNotThrow(() -> guard.onPreUpdate(change));
+        DemoWriteGuard.allAccounts = true;
+        try {
+            assertThrows(DemoWriteGuard.DemoReadOnlyException.class, () -> guard.onPreUpdate(change));
+            assertDoesNotThrow(() -> guard.onPreUpdate(startpage));
+        } finally {
+            DemoWriteGuard.allAccounts = false;
+        }
+    }
+
     @Test
     void refusalIsFoundInTheCauseChain() {
         Exception wrapped = new RuntimeException("commit failed", new IllegalStateException(

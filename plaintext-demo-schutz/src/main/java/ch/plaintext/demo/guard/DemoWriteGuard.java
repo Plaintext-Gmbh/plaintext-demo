@@ -44,6 +44,8 @@ public class DemoWriteGuard implements PreInsertEventListener, PreUpdateEventLis
     static volatile boolean enabled = true;
     /** Karte 3056: false for a demo that visitors cannot start themselves (demo.selbst-startbar), it drops the hint to do so. */
     static volatile boolean selfHostable = true;
+    /** Karte 3163: true for a demo with an account per fictitious person (demo.alle-konten), it protects every account. */
+    static volatile boolean allAccounts = false;
 
     @Override
     public boolean onPreInsert(PreInsertEvent event) {
@@ -98,7 +100,7 @@ public class DemoWriteGuard implements PreInsertEventListener, PreUpdateEventLis
         Object owner = event.getAffectedOwnerOrNull();
         if (owner != null && active()) {
             check(owner, "change", READ_ONLY);
-            if ("MyUserEntity".equals(owner.getClass().getSimpleName()) && DEMO_ACCOUNTS.contains(username(owner))) {
+            if ("MyUserEntity".equals(owner.getClass().getSimpleName()) && isProtected(username(owner))) {
                 refuse("change the roles of a demo account");
             }
         }
@@ -122,11 +124,11 @@ public class DemoWriteGuard implements PreInsertEventListener, PreUpdateEventLis
             return false;
         }
         for (int i = 0; i < names.length; i++) {
-            if ("username".equals(names[i]) && state != null && DEMO_ACCOUNTS.contains(String.valueOf(state[i]))) {
+            if ("username".equals(names[i]) && state != null && isProtected(String.valueOf(state[i]))) {
                 return true;
             }
         }
-        return DEMO_ACCOUNTS.contains(username(entity));
+        return isProtected(username(entity));
     }
 
     /**
@@ -135,6 +137,10 @@ public class DemoWriteGuard implements PreInsertEventListener, PreUpdateEventLis
      */
     private static boolean isUiToken(Object entity) {
         return entity != null && "ApiToken".equals(entity.getClass().getSimpleName()) && text(entity, "getTokenName").startsWith("ui:");
+    }
+
+    private static boolean isProtected(String username) {
+        return allAccounts || DEMO_ACCOUNTS.contains(username);
     }
 
     private static String username(Object user) {
