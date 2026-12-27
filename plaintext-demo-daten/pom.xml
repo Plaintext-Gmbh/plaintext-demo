@@ -65,16 +65,17 @@
             <scope>test</scope>
         </dependency>
         <dependency>
-            <!-- Karte 2876: Micrometer-Fassung der Huelle 3.156.0 als Direkt-Version (Katalog-Wegwerf-POM sieht die
-                 dependencyManagement-Pins nicht, sonst 1.18.0 aus spring-security 7.2.0 und der Lader bricht ab). -->
+            <!-- Karte 3350: micrometer ist eine Huelle-Bibliothek und gehoert NICHT in den Katalog (modul.txt):
+                 provided, Version aus dem root-Parent, damit sie der Huelle ueberlassen bleibt. Karte 2876 hatte sie
+                 als Direkt-Version festgenagelt (1.17.2) — das brach den Lauf gegen Huelle 3.224.0 (liefert 1.17.4). -->
             <groupId>io.micrometer</groupId>
             <artifactId>micrometer-observation</artifactId>
-            <version>1.17.2</version>
+            <scope>provided</scope>
         </dependency>
         <dependency>
             <groupId>io.micrometer</groupId>
             <artifactId>micrometer-commons</artifactId>
-            <version>1.17.2</version>
+            <scope>provided</scope>
         </dependency>
     </dependencies>
     <build>
