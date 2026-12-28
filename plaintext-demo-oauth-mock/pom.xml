@@ -16,6 +16,20 @@
         <dependency>
             <groupId>org.springframework.security</groupId>
             <artifactId>spring-security-oauth2-authorization-server</artifactId>
+            <!-- Karte 3350: micrometer kommt hier transitiv (web -> core) als compile herein und landete so
+                 im Katalog (modul.txt) mit exakter Fassung — die brach jeden Huelle-Wechsel. micrometer liefert
+                 die Huelle, darum aus dem Tranzitiv-Baum ausgeschlossen; Kompilat bekommt es ueber die
+                 provided-Deklarationen unten (Fassung vom root-Parent). -->
+            <exclusions>
+                <exclusion>
+                    <groupId>io.micrometer</groupId>
+                    <artifactId>micrometer-observation</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>io.micrometer</groupId>
+                    <artifactId>micrometer-commons</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>

@@ -56,7 +56,7 @@ for a in $MODULE; do
     # erledigt oder bleiben aussen vor (z. B. fwtool 1.44-1.48 ohne provided) - ein Lauf bleibt so kurz.
     for v in $(echo "$meta" | grep -oE '<version>[0-9]+(\.[0-9]+)*</version>' | sed 's/<[^>]*>//g' | sort -V | tail -n "$LETZTE" | tac); do
         d="$BASIS/releases/ch/plaintext/$a/$v"
-        [ "$(code "$d/$a-$v-modul.txt")" = 200 ] && { uebrig=$((uebrig + 1)); break; }
+        [ "$(code "$d/$a-$v-modul.txt")" = 200 ] && { uebrig=$((uebrig + 1)); continue; }
         [ "$(code "$d/$a-$v.jar")" = 200 ] || continue   # z. B. reine POM-Projekte
         # Schnelle Vorpruefung: die eigene Parent-Kette (ch.plaintext, bis zum root-Parent ch.plaintext.v2) muss ganz in
         # releases liegen, sonst scheitert Maven ohnehin (fwtool ohne plaintext-fwtool-parent; Altbestand v1 mit
