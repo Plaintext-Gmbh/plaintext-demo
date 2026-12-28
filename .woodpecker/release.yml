@@ -23,6 +23,6 @@ steps:
       REPOSILITE_KATALOG:
         from_secret: reposilite_katalog
       KATALOG_MODULE: "plaintext-z-demo-schutz plaintext-z-demo-daten plaintext-z-demo-oauth-mock"
-      KATALOG_LETZTE: "1"
+      KATALOG_LETZTE: "3"
     commands:
       - bash .woodpecker/katalog.sh
