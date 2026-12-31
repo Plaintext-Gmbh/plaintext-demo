@@ -37,6 +37,7 @@ public class DemoBlockedViewsFilter implements Filter {
             "freigabe-links",                                  // public links to content
             "files-links",                                     // upload links, stored by JDBC past DemoWriteGuard (Karte 3032)
             "module", "modulauswahl",                          // runtime modules
+            "skripte",                                         // code of the pages, stored by JDBC past DemoWriteGuard (Karte 3439)
             "adminentities", "rootentities",                   // generic editor for every entity
             "mandate", "mandatemenu", "mandatemenudetail", "loeschung",   // tenants, their menu, their end
             "useradmin", "rollenzuteilung", "einladen",        // accounts, roles, invitations by mail
@@ -45,9 +46,9 @@ public class DemoBlockedViewsFilter implements Filter {
             "cron", "deeplinks",                               // start jobs, create links
             "flyway", "performance", "menudiagnose", "debug"); // operating data
 
-    /** Anonymous upload by link, MCP tools (a browser session with its CSRF token may call them), diagnostics, import, page parts. */
+    /** Anonymous upload by link, MCP tools (a browser session with its CSRF token may call them), diagnostics, import, page parts, script texts. */
     private static final java.util.regex.Pattern BLOCKED_PATH =
-            java.util.regex.Pattern.compile("/nosec/files/upload/|^/mcp(/|$)|^/debug/|^/api/i18n/|/includes/");
+            java.util.regex.Pattern.compile("/nosec/files/upload/|^/mcp(/|$)|^/debug/|^/api/i18n/|/includes/|^/skripte/(herunterladen|baseline)(/|$)");
 
     /** Pages of the faces servlet, not its resources (/jakarta.faces.resource/x.css.xhtml). */
     private static final java.util.regex.Pattern VIEW =
