@@ -157,6 +157,30 @@ class DemoGuardTest {
         assertNotNull(chainOpen.getRequest());
     }
 
+    /** Karte 3439: plaintext-modul-skripte stores by JDBC, only this filter keeps its page closed, also without demo.erlaubte-seiten. */
+    @Test
+    void scriptsAreOffWithoutAListOfAllowedPages() throws Exception {
+        assertTrue(DemoBlockedViewsFilter.allowed.isEmpty(), "no list set");
+        for (String method : new String[]{"GET", "POST"}) {
+            for (String off : new String[]{"/skripte.html", "/skripte.html;x=1", "/Skripte.html", "/%73kripte.html", "//skripte.html/", "/skripte.xhtml",
+                    "/skripte/herunterladen", "/skripte/herunterladen;x=1", "/skripte/%68erunterladen", "//skripte//baseline/", "/skripte/baseline"}) {
+                assertEquals(403, status(method, off), method + " " + off);
+            }
+            for (String open : new String[]{"/skripte/datei/files/stil.css", "/skripte/datei/files/dateien.browser.js", "/files.html"}) {
+                assertEquals(200, status(method, open), method + " " + open);
+            }
+        }
+    }
+
+    /** 200 only if the request went on to the page. */
+    private static int status(String method, String uri) throws Exception {
+        MockHttpServletResponse res = new MockHttpServletResponse();
+        MockFilterChain chain = new MockFilterChain();
+        new DemoBlockedViewsFilter(x -> x, () -> "de").doFilter(new MockHttpServletRequest(method, uri), res, chain);
+        assertEquals(res.getStatus() == 200, chain.getRequest() != null, method + " " + uri);
+        return res.getStatus();
+    }
+
     /** Karte 3056: demo.erlaubte-seiten turns the list around. */
     @Test
     void withAListOfAllowedPagesEveryOtherPageIsOff() {
