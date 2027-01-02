@@ -52,6 +52,13 @@
             <artifactId>spring-boot-starter-test</artifactId>
             <scope>test</scope>
         </dependency>
+        <dependency>
+            <!-- Karte 3460: same version as the image in .woodpecker/build.yml and release.yml, it brings the browser. -->
+            <groupId>com.microsoft.playwright</groupId>
+            <artifactId>playwright</artifactId>
+            <version>1.66.1</version>
+            <scope>test</scope>
+        </dependency>
             <!-- Karte 2417: spring-core needs it in the test context; the application brings it at runtime. -->
         <dependency>
             <groupId>commons-logging</groupId>
