@@ -14,6 +14,7 @@ steps:
       MAVEN_NAS_TOKEN:
         from_secret: maven_nas_token
     commands:
+      - apt-get update -qq && apt-get install -y -qq curl >/dev/null  # fehlt im Playwright-Bild, release.sh braucht es
       - bash ci/release.sh
   # Karte 2389 Teil B (Muster fwtool): Begleitdateien der eigenen Module (z-Linie) gleich nach dem Release,
   # sonst kennt der modules-Index die Version beim Deploy noch nicht. Token nur fuer die 2 Modul-Pfade.
