@@ -9,6 +9,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.util.HtmlUtils;
 
+import java.util.stream.Collectors;
+
 /** Sign-in page of the demo identity provider. It lists the demo accounts on purpose. */
 @Controller
 @ConditionalOnProperty(name = OAuthMockProperties.ENABLED, havingValue = "true", matchIfMissing = true)
@@ -17,13 +19,16 @@ public class OAuthMockLoginController {
     private final OAuthMockProperties props;
     private final org.springframework.beans.factory.ObjectProvider<ch.plaintext.i18n.web.I18nEL> i18n;
     private final org.springframework.beans.factory.ObjectProvider<ch.plaintext.boot.plugins.jsf.userprofile.UserPreferencesBackingBean> prefs;
+    private final org.springframework.beans.factory.ObjectProvider<ch.plaintext.boot.plugins.jsf.oberflaeche.Oberflaeche> oberflaeche;
 
     public OAuthMockLoginController(OAuthMockProperties props,
                                     org.springframework.beans.factory.ObjectProvider<ch.plaintext.i18n.web.I18nEL> i18n,
-                                    org.springframework.beans.factory.ObjectProvider<ch.plaintext.boot.plugins.jsf.userprofile.UserPreferencesBackingBean> prefs) {
+                                    org.springframework.beans.factory.ObjectProvider<ch.plaintext.boot.plugins.jsf.userprofile.UserPreferencesBackingBean> prefs,
+                                    org.springframework.beans.factory.ObjectProvider<ch.plaintext.boot.plugins.jsf.oberflaeche.Oberflaeche> oberflaeche) {
         this.props = props;
         this.i18n = i18n;
         this.prefs = prefs;
+        this.oberflaeche = oberflaeche;
     }
 
     /** German text in the visitor's language (root's i18n, i18n/plaintext-demo.csv). */
@@ -39,6 +44,16 @@ public class OAuthMockLoginController {
         } catch (RuntimeException e) {
             return "en";
         }
+    }
+
+    /** The instance's links (privacy, legal notice) as on root's login page: visitors only ever see this page (Karte 3460). */
+    private String links() {
+        var o = oberflaeche.getIfAvailable();
+        if (o == null || o.getLinks().isEmpty()) {
+            return "";
+        }
+        return o.getLinks().stream().map(l -> "<a href=\"" + esc(l.getUrl()) + "\">" + t(l.getText()) + "</a>")
+                .collect(Collectors.joining(" &middot; ", "<nav class=\"hint\" aria-label=\"" + t("Rechtliches") + "\">", "</nav>"));
     }
 
     @GetMapping(value = OAuthMockConfig.LOGIN, produces = MediaType.TEXT_HTML_VALUE)
@@ -77,12 +92,13 @@ public class OAuthMockLoginController {
                 </form>
                 <div class="hint">%s<ul>%s</ul>
                 <a href="%s">%s</a></div>
+                %s
                 </main></body></html>
                 """.formatted(esc(lang), t("Demo-Identitätsanbieter"), t("Demo-Identitätsanbieter"),
                 t("Ein eingebauter OAuth2/OIDC-Server, er ersetzt Keycloak in plaintext-demo."), error,
                 request.getContextPath() + OAuthMockConfig.LOGIN, t("Benutzername"), t("Passwort"),
                 csrf != null ? esc(csrf.getParameterName()) : "_csrf", csrf != null ? esc(csrf.getToken()) : "",
-                t("Anmelden"), t("Demo-Konten:"), accounts, about, t("Über plaintext-demo"));
+                t("Anmelden"), t("Demo-Konten:"), accounts, about, t("Über plaintext-demo"), links());
     }
 
     private static String esc(String s) {

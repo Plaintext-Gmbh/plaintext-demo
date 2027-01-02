@@ -2,6 +2,7 @@
 
 | Datum | Version | Karte | Was und warum |
 |-------|---------|-------|---------------|
+| 02.01.2027 | nächste | 3460 | Die Seite «Demo identity provider» zeigt unter dem Formular die Links der Instanz aus `plaintext.oberflaeche.links` in der Sprache der Seite. Ohne Einstellung bleibt sie wie bisher. Browser-Test, CI und Release laufen dafür im Playwright-Bild |
 | 31.12.2026 | nächste | 3439 | `DemoBlockedViewsFilter` sperrt die Seite `skripte` und die Adressen `/skripte/herunterladen` und `/skripte/baseline` fest, auch ohne `demo.erlaubte-seiten` |
 | 24.12.2026 | nächste | 3163 | Schalter `demo.alle-konten` (Vorgabe false): schützt jedes Konto wie root, admin, user und extra. Die Feuerwehr-Demo hat je erfundene Person ein Konto |
 | 24.12.2026 | 1.6.23 und ab 1.7.0 | 3108 | Vier Beispiel-Diagramme des erfundenen Projekts «Bike shop» für «Projekt im Raum», in beiden Mandaten, je mit fertigem Bild im Jar. Braucht drawio mit den Spalten `projekt` und `stockwerk` (ab 3.3.7), sinnvoll ab 3.4.0: vorher schneidet die Übersicht das oberste Stockwerk ab. Linie ab 1.6.2, ohne Karte 3095 |

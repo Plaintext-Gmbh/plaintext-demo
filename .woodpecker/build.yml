@@ -8,7 +8,7 @@ when:
 
 steps:
   bauen:
-    image: maven:3.10-eclipse-temurin-25
+    image: mcr.microsoft.com/playwright/java:v1.66.1-noble  # Karte 3460: Browser für OAuthMockLinksBrowserTest
     commands:
       - mvn -B -Dmaven.build.cache.enabled=false clean verify
       - bash ci/release-cache-test.sh

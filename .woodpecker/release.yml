@@ -9,7 +9,7 @@ when:
 
 steps:
   release:
-    image: maven:3.10-eclipse-temurin-25
+    image: mcr.microsoft.com/playwright/java:v1.66.1-noble  # Karte 3460: Browser für OAuthMockLinksBrowserTest
     environment:
       MAVEN_NAS_TOKEN:
         from_secret: maven_nas_token
